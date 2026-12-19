@@ -56,21 +56,6 @@ flowchart LR
 | [Capítulo 8](capitulos/08-orquestracao-openshift-kubernetes/README.md) | Orquestração com OpenShift e Kubernetes | 2 exercícios · lab `openshift-lab` | ✅ |
 | [Capítulo 9](capitulos/09-revisao-abrangente/README.md) | Revisão abrangente | lab `compreview-beeper` (20 min) · 2 simulados autorais | ✅ |
 
-Legenda: ✅ conteúdo concluído · ⏳ pendente. "Concluído" se refere ao material do
-repositório; os desafios foram verificados fora do laboratório oficial (detalhes no
-[estado do projeto](progresso/estado-do-projeto.md)).
-
-## Estrutura de cada capítulo
-
-| Arquivo | Papel |
-|---------|-------|
-| `README.md` | Índice com seções, páginas, atividades e checklist |
-| `N.M-*.md` | Uma lição por seção conceitual (Partes A–G) |
-| `PRATICA-OFICIAL.md` | Identificador `lab`, `lab grade`, competência e pontos de atenção de cada atividade — sem passos nem soluções |
-| `DESAFIO-AUTORAL.md` | Tarefa própria, feita depois do `lab finish`, com previsão, critérios, pistas e resolução recolhíveis |
-| `REVISAO.md` | Questões autorais com respostas comentadas |
-| `RESUMO.md` | Síntese, mapa mental e tabela de comandos |
-
 ## Consulta rápida
 
 | Arquivo | Para que serve |
@@ -79,30 +64,6 @@ repositório; os desafios foram verificados fora do laboratório oficial (detalh
 | [containerfile.md](consulta-rapida/containerfile.md) | Instruções, `ENTRYPOINT` × `CMD`, `ARG` × `ENV`, modelos comentados |
 | [troubleshooting.md](consulta-rapida/troubleshooting.md) | Sintoma → causa provável → como verificar |
 | [glossario.md](consulta-rapida/glossario.md) | Termos em ordem alfabética |
-
-## Checklist de conclusão
-
-- [ ] Comece aqui
-- [ ] Capítulo 1 — lições, testes, desafio, revisão
-- [ ] Capítulo 2 — com `lab grade basics-podman` aprovado
-- [ ] Capítulo 3 — com `lab grade images-lab` aprovado
-- [ ] Capítulo 4 — com `lab grade custom-lab` aprovado
-- [ ] Capítulo 5 — com `lab grade persisting-lab` aprovado
-- [ ] Capítulo 6 — com `lab grade troubleshooting-lab` aprovado
-- [ ] Capítulo 7 — com `lab grade compose-lab` aprovado
-- [ ] Capítulo 8 — com `lab grade openshift-lab` aprovado
-- [ ] Capítulo 9 — com `lab grade compreview-beeper` aprovado em até 20 min
-
-> O checklist detalhado está em [progresso/checklist-geral.md](progresso/checklist-geral.md).
-
-## Regras do repositório
-
-As regras permanentes estão em [CLAUDE.md](CLAUDE.md). Em resumo: português do
-Brasil; nenhuma transcrição, enunciado, passo ou solução oficial; nenhum PDF,
-credencial ou dado da cópia do livro; páginas e identificadores `lab` só depois de
-verificados; execução registrada com local e versão.
-
-Modelos para novos capítulos: [modelos/](modelos/).
 
 ## Licença
 
