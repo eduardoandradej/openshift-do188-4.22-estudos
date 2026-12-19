@@ -43,18 +43,18 @@ flowchart LR
 
 ## Conteúdo
 
-| Módulo | Tema | Atividades oficiais | Status |
-|--------|------|---------------------|--------|
-| [00 — Comece aqui](00-comecar-aqui/README.md) | Sobre o curso, ambiente oficial, comando `lab` | — | ✅ |
-| [Capítulo 1](capitulos/01-introducao-aos-conteineres/README.md) | Introdução e visão geral dos contêineres | 2 testes | ✅ |
-| [Capítulo 2](capitulos/02-nocoes-basicas-do-podman/README.md) | Noções básicas do Podman | 4 exercícios · 1 teste · lab `basics-podman` | ✅ |
-| [Capítulo 3](capitulos/03-imagens-de-conteiner/README.md) | Imagens de contêiner | 2 exercícios · lab `images-lab` | ✅ |
-| [Capítulo 4](capitulos/04-imagens-personalizadas/README.md) | Imagens personalizadas de contêiner | 3 exercícios · lab `custom-lab` | ✅ |
-| [Capítulo 5](capitulos/05-persistencia-de-dados/README.md) | Como tornar dados persistentes | 2 exercícios · lab `persisting-lab` | ✅ |
-| [Capítulo 6](capitulos/06-solucao-de-problemas/README.md) | Solução de problemas de contêineres | 2 exercícios · lab `troubleshooting-lab` | ✅ |
-| [Capítulo 7](capitulos/07-aplicativos-com-compose/README.md) | Aplicativos de vários contêineres com Compose | 1 teste · 1 exercício · lab `compose-lab` | ✅ |
-| [Capítulo 8](capitulos/08-orquestracao-openshift-kubernetes/README.md) | Orquestração com OpenShift e Kubernetes | 2 exercícios · lab `openshift-lab` | ✅ |
-| [Capítulo 9](capitulos/09-revisao-abrangente/README.md) | Revisão abrangente | lab `compreview-beeper` (20 min) · 2 simulados autorais | ✅ |
+| Módulo | Tema | Atividades oficiais |
+|--------|------|---------------------|
+| [00 — Comece aqui](00-comecar-aqui/README.md) | Sobre o curso, ambiente oficial, comando `lab` | — |
+| [Capítulo 1](capitulos/01-introducao-aos-conteineres/README.md) | Introdução e visão geral dos contêineres | 2 testes |
+| [Capítulo 2](capitulos/02-nocoes-basicas-do-podman/README.md) | Noções básicas do Podman | 4 exercícios · 1 teste · lab `basics-podman` |
+| [Capítulo 3](capitulos/03-imagens-de-conteiner/README.md) | Imagens de contêiner | 2 exercícios · lab `images-lab` |
+| [Capítulo 4](capitulos/04-imagens-personalizadas/README.md) | Imagens personalizadas de contêiner | 3 exercícios · lab `custom-lab` |
+| [Capítulo 5](capitulos/05-persistencia-de-dados/README.md) | Como tornar dados persistentes | 2 exercícios · lab `persisting-lab` |
+| [Capítulo 6](capitulos/06-solucao-de-problemas/README.md) | Solução de problemas de contêineres | 2 exercícios · lab `troubleshooting-lab` |
+| [Capítulo 7](capitulos/07-aplicativos-com-compose/README.md) | Aplicativos de vários contêineres com Compose | 1 teste · 1 exercício · lab `compose-lab` |
+| [Capítulo 8](capitulos/08-orquestracao-openshift-kubernetes/README.md) | Orquestração com OpenShift e Kubernetes | 2 exercícios · lab `openshift-lab` |
+| [Capítulo 9](capitulos/09-revisao-abrangente/README.md) | Revisão abrangente | lab `compreview-beeper` (20 min) · 2 simulados autorais |
 
 ## Consulta rápida
 
