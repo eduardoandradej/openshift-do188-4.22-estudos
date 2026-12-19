@@ -27,7 +27,9 @@ O diagrama da p. 8 mostra três redes. Não é preciso decorar endereços; é pr
 | `classroom` | Serve os materiais do curso | Não |
 | `utility` | Roteia entre a rede dos alunos e a do cluster; DHCP e NFS do cluster | Não |
 | `master01` | Plano de controle e nó de computação do OpenShift (cluster de nó único) | Não, só via API |
-| `registry` | Registro de imagens usado nas atividades | Via `podman pull` e referências de imagem |
+| `registry` | Registro de imagens do cluster | Indiretamente, nas atividades de OpenShift |
+
+Nas atividades de Podman (a partir do capítulo 2), as imagens vêm de `registry.lab.example.com:8443` (por exemplo, exercício 2.2, p. 31).
 
 Consequência prática: se `bastion` ou `utility` estiverem desligadas, os sintomas aparecem na `workstation` ou no cluster, mesmo que seu comando esteja correto (p. 9).
 

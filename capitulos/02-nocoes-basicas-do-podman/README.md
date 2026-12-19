@@ -2,273 +2,250 @@
 
 Fonte: `02_nocoes_basicas_do_podman.pdf`, capítulo 2, pp. 25–69.
 
-| Seção | Páginas | Tipo |
-| --- | ---: | --- |
-| 2.1 Criação de contêineres com o Podman | 26–30 | Leitura |
-| 2.2 Criação de contêineres com o Podman | 31–33 | Exercício orientado (`basics-creating`) |
-| 2.3 Noções básicas de redes de contêineres | 34–36 | Leitura |
-| 2.4 Noções básicas de redes de contêineres | 37–39 | Teste oficial |
-| 2.5 Acesso aos serviços de rede conteinerizados | 40–41 | Leitura |
-| 2.6 Acesso aos serviços de rede conteinerizados | 42–45 | Exercício orientado (`basics-exposing`) |
-| 2.7 Acesso aos contêineres | 46–50 | Leitura |
-| 2.8 Acesso aos contêineres | 51–53 | Exercício orientado (`basics-accessing`) |
-| 2.9 Gerenciamento do ciclo de vida de contêineres | 54–60 | Leitura |
-| 2.10 Gerenciamento do ciclo de vida de contêineres | 61–63 | Exercício orientado (`basics-lifecycle`) |
-| 2.11 Noções básicas do Podman | 64–68 | Laboratório com avaliação (`basics-podman`) |
-| 2.12 Sumário | 69 | Leitura |
+| Seção | Páginas | Tipo | Identificador `lab` |
+| --- | ---: | --- | --- |
+| 2.1 Criação de contêineres com o Podman | 26–30 | Leitura | |
+| 2.2 Exercício orientado: Criação de contêineres | 31–33 | Exercício | `basics-creating` |
+| 2.3 Noções básicas de redes de contêineres | 34–36 | Leitura | |
+| 2.4 Teste: Noções básicas de redes | 37–39 | Teste | |
+| 2.5 Acesso aos serviços de rede conteinerizados | 40–41 | Leitura | |
+| 2.6 Exercício orientado: Acesso aos serviços de rede | 42–45 | Exercício | `basics-exposing` |
+| 2.7 Acesso aos contêineres | 46–50 | Leitura | |
+| 2.8 Exercício orientado: Acesso aos contêineres | 51–53 | Exercício | `basics-accessing` |
+| 2.9 Gerenciamento do ciclo de vida de contêineres | 54–60 | Leitura | |
+| 2.10 Exercício orientado: Ciclo de vida | 61–63 | Exercício | `basics-lifecycle` |
+| 2.11 Laboratório: Noções básicas do Podman | 64–65 (solução 66–68) | Laboratório com avaliação | `basics-podman` |
+| 2.12 Sumário | 69 | Leitura | |
 
 ## Objetivo
 
-Ao final, você consegue, sem consultar este texto:
+Ao final, você consegue, sem copiar comandos:
 
-- criar contêineres com `podman run` combinando `--name`, `--rm`, `-d`, `-e` e `-p`, e prever o estado de cada um em `podman ps -a`;
-- montar uma rede do Podman em que contêineres se encontram **pelo nome**, e explicar por que isso não funciona na rede padrão nem no modo `pasta`;
-- publicar uma porta só para o host local e conferir o mapeamento com `podman port`;
-- entrar em um contêiner em execução com `podman exec` e trocar arquivos com `podman cp`, sabendo o que se perde quando o contêiner é removido;
-- conduzir um contêiner pelo ciclo `stop`/`restart`/`pause`/`kill`/`rm` e ler o estado com `podman inspect --format`.
+- criar contêineres com nome, variáveis de ambiente, execução em segundo plano e porta publicada;
+- montar uma rede do Podman em que contêineres se encontram **pelo nome**, e explicar por que isso não funciona na rede padrão;
+- decidir em qual endereço do host publicar uma porta;
+- entrar em um contêiner em execução, ler e trocar arquivos nele;
+- levar um contêiner por todos os estados (execução, parado, reiniciado, removido) e prever o que se perde em cada transição.
+
+Habilidade demonstrável: **colocar um servidor e um cliente em redes do Podman, provar no terminal quem alcança quem, e explicar cada falha pelo código de erro do `curl`.**
 
 ## Conceitos
 
-### Podman sem daemon
+### Podman sem daemon (p. 26)
 
-O Podman fala direto com contêineres, imagens e registros, sem um processo central sempre ativo (p. 26). Duas consequências:
+O Podman não tem um processo central sempre em execução intermediando pedidos. Cada `podman ...` age direto sobre contêineres, imagens e registros. Consequências: não há um ponto único de falha, e o usuário comum pode rodar contêineres sem privilégio elevado (contêineres **sem raiz**, que é como você trabalha na `workstation`). Além da CLI, há uma API RESTful e o Podman Desktop, que complementa a CLI mas não a substitui (p. 30).
 
-- não há um ponto único de falha intermediando os pedidos;
-- não é preciso um serviço com privilégios elevados, e o usuário comum roda contêineres **sem raiz** (rootless). No laboratório, você é o usuário `student`, então tudo é sem raiz.
+### Do pull ao contêiner (pp. 26–29)
 
-Além da CLI, existem a API RESTful e o Podman Desktop (versão Red Hat), uma interface gráfica que complementa a CLI mas não a substitui (p. 30).
-
-### Imagem, `pull` e referência
-
-Uma imagem é referenciada como `NOME:VERSÃO` (por exemplo, `.../ubi10/ubi:10.0`). `podman pull` baixa a imagem; `podman images` lista o que está local. Se você rodar `podman run` com uma imagem que não está local, o Podman faz o `pull` antes (p. 27).
-
-### `podman run`: as opções do capítulo
-
-| Opção | Efeito | Como conferir |
+| Comando | O que faz | Detalhes que mudam o resultado |
 | --- | --- | --- |
-| (nenhuma) | O contêiner roda o comando e termina. Fica na lista como `Exited` | `podman ps -a` |
-| `--rm` | Remove o contêiner assim que ele termina | Não aparece em `podman ps -a` |
-| `--name X` | Nome fixo. Sem ele, o Podman sorteia um | Coluna `NAMES` |
-| `-d` | Roda em segundo plano e devolve o ID longo | O terminal fica livre |
-| `-e VAR=valor` | Define variável de ambiente para o processo do contêiner | `printenv VAR` dentro dele |
-| `-p HOST:CONT` | Encaminha uma porta do host para uma do contêiner | `podman port X` |
-| `--net REDE[,REDE2]` | Anexa a uma ou mais redes do Podman | `podman inspect X` |
+| `podman pull IMAGEM:TAG` | Baixa a imagem para o armazenamento local | Opcional: `podman run` faz o pull se a imagem não existir |
+| `podman images` | Lista as imagens locais | Mostra repositório, tag, ID e tamanho |
+| `podman run IMAGEM [comando]` | Cria **e** inicia um contêiner novo | O comando opcional substitui o padrão da imagem |
+| `--name NOME` | Dá um nome fixo | Sem ele, o Podman inventa um nome aleatório |
+| `--rm` | Remove o contêiner quando o processo termina | Sem ele, o contêiner fica em `Exited` e aparece em `podman ps -a` |
+| `-d` | Executa em segundo plano e devolve o ID | Sem ele, o terminal fica preso aos logs; Ctrl+C para o contêiner |
+| `-e VAR=valor` | Define variável de ambiente na criação | Vale por toda a vida do contêiner |
+| `-p HOST:CONTEINER` | Publica uma porta | Detalhado em "Encaminhamento de portas" |
 
-Um contêiner vive enquanto o seu processo principal vive. `echo` termina na hora; um servidor HTTP fica esperando conexões, por isso precisa de `-d` para não prender o terminal (pp. 27–29).
+Um contêiner vive enquanto o seu processo principal viver. `podman run IMAGEM echo oi` imprime e termina na hora; um servidor web continua em execução porque fica esperando conexões.
 
-O ID tem duas formas: curta (12 caracteres, a de `podman ps`) e longa (64 caracteres, em `podman ps -a --format=json` ou `podman inspect`). Quase todo comando aceita o nome, o ID curto ou o longo.
+Identificação: ID curto (12 caracteres), ID longo (64) ou nome. Quase todo comando aceita qualquer um dos três. Para ler campos específicos, use `--format`: `--format=json` ou um template Go, como `--format '{{.Names}} {{.Status}}'`.
 
-### Redes do Podman
+### Redes do Podman (pp. 34–36)
 
-O subcomando `podman network` tem `create`, `ls`, `inspect`, `rm`, `prune`, `connect` e `disconnect` (pp. 34–35). A ideia de projeto é usar **uma rede por relação permitida**: dois contêineres só se enxergam se compartilham pelo menos uma rede. Um contêiner que precisa falar com dois grupos que não devem se falar entra nas duas redes (`--net a,b`).
+Cada contêiner tem seu próprio namespace de rede. Para dois contêineres conversarem, eles precisam estar na mesma **rede do Podman**. Separar redes é também uma decisão de segurança: na figura da p. 34, a interface fala com a API por uma rede, e a API fala com o banco por outra; a interface nunca alcança o banco.
 
-O que muda entre redes:
+Subcomandos de `podman network`: `create`, `ls`, `inspect`, `rm`, `prune`, `connect` e `disconnect`. Para anexar na criação, use `--net` (ou `--network`) com uma ou várias redes separadas por vírgula: `--net rede-a,rede-b`.
 
-| Situação | DNS pelo nome do contêiner? | Observação |
-| --- | --- | --- |
-| Rede criada com `podman network create` | Sim (`dns_enabled: true`) | O nome do contêiner vira nome de host na rede |
-| Rede padrão `podman` | Não (`dns_enabled: false`) | Só por endereço IP |
-| Sem `--net`, sem raiz (Podman 5) | Não se aplica | Modo `pasta`: o contêiner não está em nenhuma rede do Podman |
+Três fatos que decidem se a comunicação funciona:
 
-Pontos que costumam derrubar:
+1. **Rede padrão `podman` não tem DNS.** Contêineres nela só se alcançam por IP. Redes criadas com `podman network create` vêm com DNS habilitado (`dns_enabled: true` no `inspect`), e aí o **nome do contêiner** vira nome de host.
+2. **Sem raiz e sem `--net`, o contêiner usa o modo `pasta`** (padrão desde o Podman 5; antes era `slirp4netns`). Ele não entra em nenhuma rede bridge e não pode ser ligado a uma depois: `podman network connect` falha com `"pasta" is not supported: invalid network mode`. A solução é recriar o contêiner com `--net`.
+3. **Um contêiner que já está em uma rede bridge pode ganhar outra** com `podman network connect REDE CONTEINER`, sem recriar.
 
-- **Sem raiz, o padrão é `pasta`** (o back-end mudou de `slirp4netns` para `pasta` no Podman 5, p. 36). Um contêiner criado assim **não** pode ser ligado depois a uma rede bridge: `podman network connect` falha com `"pasta" is not supported: invalid network mode`. A saída é recriar o contêiner com `--net` (p. 35).
-- Com raiz, contêineres sem `--net` caem na rede padrão `podman`, que existe mas não tem DNS.
-- `-o isolate=true` em `podman network create` bloqueia o tráfego entre redes que também estejam isoladas (p. 35).
-- Todo contêiner recebe no `/etc/hosts` os nomes `host.containers.internal` e `host.docker.internal`, que apontam para o host. `--add-host=nome:ip` acrescenta outras entradas (p. 36).
+Outros recursos citados: `podman network create -o isolate=true` bloqueia tráfego para outras redes isoladas; todo contêiner recebe `host.containers.internal` no `/etc/hosts` para alcançar serviços do host; `--add-host nome:ip` acrescenta entradas.
 
-### Encaminhamento de portas
+### Encaminhamento de portas (pp. 40–41)
 
-O namespace de rede do contêiner é isolado: sem `-p`, o serviço só é alcançado de dentro do contêiner ou de outros contêineres na mesma rede (p. 40).
+Publicar porta resolve outro problema: deixar o **host** (e o que está fora dele) alcançar o serviço. Contêineres na mesma rede não precisam de porta publicada para conversar entre si.
 
 | Forma | Quem alcança |
 | --- | --- |
-| `-p 8075:80` | Qualquer interface do host (`0.0.0.0`) |
+| `-p 8075:80` | Qualquer interface do host (`0.0.0.0`): o próprio host e outras máquinas |
 | `-p 127.0.0.1:8075:80` | Só o próprio host, pelo loopback |
 
-`podman port X` mostra os mapeamentos de um contêiner; `podman port --all`, de todos. A leitura é `PORTA_CONTÊINER/tcp -> IP_HOST:PORTA_HOST`.
+A ordem é sempre **host primeiro, contêiner depois**. `podman port NOME` (ou `--all`) mostra os mapeamentos. O IP privado de um contêiner em uma rede sai de `podman inspect`:
 
-Duas portas diferentes no mesmo caminho:
+```bash
+podman inspect NOME --format '{{.NetworkSettings.Networks.REDE.IPAddress}}'
+```
 
-- de fora (host) para dentro: `curl http://127.0.0.1:PORTA_HOST`;
-- de contêiner para contêiner, na mesma rede: `curl http://NOME:PORTA_CONTÊINER`. A porta publicada no host **não** entra nesse caminho.
+Esse template falha se o nome da rede tiver hífen (p. 44). Uma alternativa que funciona com qualquer nome:
 
-Atenção sem raiz: `curl http://localhost:PORTA` pode dar `Connection reset by peer` se `localhost` resolver para IPv6 e o aplicativo escutar só em IPv4. Use `curl -4` ou `127.0.0.1` (p. 40).
+```bash
+podman inspect NOME --format '{{(index .NetworkSettings.Networks "minha-rede").IPAddress}}'
+```
 
-### Entrar e copiar: `podman exec` e `podman cp`
+### Entrar no contêiner e trocar arquivos (pp. 46–50)
 
-`podman exec [opções] CONTÊINER COMANDO` inicia **um novo processo** em um contêiner que já está rodando (p. 47). Opções do capítulo:
+A camada do contêiner (gravável, efêmera, exclusiva) recebe logs, temporários e qualquer alteração feita em tempo de execução. Para observar e corrigir um contêiner vivo:
 
-| Opções | Resultado com um shell |
-| --- | --- |
-| nenhuma | O shell abre, não recebe entrada e sai |
-| `-i` | Aceita entrada, mas sem terminal: sem histórico, sem `vim` |
-| `-t` | Terminal alocado, mas sem entrada |
-| `-it` | Sessão de terminal normal. É a forma que você usa no dia a dia |
-| `-e VAR=x` | A variável existe **só nesse processo** |
-| `-l` | Usa o último contêiner criado no lugar do nome (não funciona no cliente remoto) |
+- `podman exec [opções] CONTEINER comando`: inicia **um novo processo** dentro do contêiner em execução.
+  - `-e VAR=valor` vale só para aquele processo; o próximo `exec` não vê a variável.
+  - `-i` mantém a entrada aberta; `-t` aloca um pseudoterminal; juntos (`-it`) dão um shell normal. Só `-i` funciona, mas sem prompt nem histórico; só `-t` mostra o prompt e não aceita entrada.
+  - `-l` usa o último contêiner criado (não existe no cliente remoto do Podman).
+- `podman cp ORIGEM DESTINO`, em que um dos lados (ou os dois) tem o formato `CONTEINER:caminho`. Útil quando a imagem não tem `cat` ou um editor.
 
-Para a variável valer durante toda a vida do contêiner, ela tem de ser dada no `podman run -e`, o que significa recriar o contêiner (p. 48).
+Alterações feitas assim somem quando o contêiner é removido. Mudança permanente se faz na imagem (capítulo 4).
 
-`podman cp [CONT:]origem [CONT:]destino` copia do contêiner para o host, do host para o contêiner ou entre dois contêineres (p. 49). Serve justamente para imagens enxutas, sem `cat` nem editor: copie o arquivo para o host, edite e devolva.
+### Ciclo de vida (pp. 54–60)
 
-Tudo o que `exec` e `cp` alteram vai para a **camada do contêiner** (a camada gravável do capítulo 1): sobrevive a `stop`/`restart` e some com `rm`. Mudança permanente se faz na imagem (capítulos 3 e 4).
-
-### Ciclo de vida
-
-| Comando | O que faz | Estado resultante |
+| Comando | Sinal ou efeito | Estado seguinte |
 | --- | --- | --- |
-| `podman stop X` | `SIGTERM`, espera 10 s (`--time` muda), depois `SIGKILL` | `exited` |
-| `podman kill X` | `SIGKILL` imediato | `exited` |
-| `podman pause X` / `unpause X` | `SIGSTOP` em todos os processos / retoma | `paused` / `running` |
-| `podman restart X` | Reinicia, ou inicia um contêiner parado | `running` |
-| `podman rm X` | Remove um contêiner parado. Recusa um em execução ou pausado | (sem objeto) |
-| `podman rm -f X` | Remove mesmo em execução | (sem objeto) |
-| `--all` / `-a` em `stop` e `rm` | Aplica a todos. `rm -a` sozinho pula os que estão rodando | |
+| `podman stop` | SIGTERM; depois de 10 s, SIGKILL (`--time N` muda a espera) | `exited` |
+| `podman kill` | SIGKILL direto | `exited` |
+| `podman pause` / `unpause` | SIGSTOP / retomada | `paused` / `running` |
+| `podman restart` | Para (se preciso) e inicia de novo; serve também para contêiner parado | `running` |
+| `podman start` | Inicia um contêiner existente parado | `running` |
+| `podman rm` | Remove contêiner parado; em execução, exige `-f` | deixa de existir |
+| `podman rm -a` / `-af` | Remove todos os parados / todos, inclusive em execução | |
 
-Para ler um campo do `podman inspect`, use um template Go: `podman inspect --format='{{.State.Status}}' X`. Os campos são separados por ponto e começam com maiúscula (p. 56). Campos úteis: `.State.Status`, `.State.Running`, `.State.Pid`, `.NetworkSettings.Networks.<rede>.IPAddress`.
+Parar não é remover: o contêiner parado continua em `podman ps -a`, com sua camada gravável. Para consultar estado: `podman inspect --format '{{.State.Status}}' NOME` (`running`, `exited`, `paused`) ou `{{.State.Running}}` (`true`/`false`). Depois de `rm`, o `inspect` responde `no such object`.
 
-Se o nome da rede tiver hífen, `.Networks.minha-rede` quebra o template (`bad character U+002D '-'`). O livro sugere `grep` ou `jq` (p. 44); outra saída é a função `index` do template: `{{(index .NetworkSettings.Networks "minha-rede").IPAddress}}`.
+### Quadlets (pp. 59–60)
 
-### Quadlets: contêiner como serviço do systemd
+Para um contêiner subir no boot e ser gerenciado como serviço, sem orquestrador, o Podman gera unidades do systemd a partir de arquivos `NOME.container`. Para usuário comum, eles ficam em `~/.config/containers/systemd/`. A seção `[Container]` traduz opções do `podman run` (por exemplo, `Image=` e `Exec=`), e `[Install]` com `WantedBy=default.target` habilita o serviço. Depois de criar ou mudar o arquivo, rode `systemctl --user daemon-reload` e controle com `systemctl --user start|stop|status NOME.service`. Serviços de usuário param no logout, a menos que você rode `loginctl enable-linger`.
 
-Um arquivo `NOME.container` com seções do systemd mais uma seção `[Container]`, cujas chaves correspondem a opções do `podman run` (pp. 59–60). O gerador do Podman transforma esse arquivo em `NOME.service`.
+## Exemplos comentados
 
-| Tipo | Onde colocar |
-| --- | --- |
-| Sem raiz (seu caso no laboratório) | `~/.config/containers/systemd/` |
-| Com raiz | `/etc/containers/systemd/` |
+1. **Estado**: você roda `podman run --name web -p 8080:8080 IMAGEM` e o terminal fica preso aos logs. Pressiona Ctrl+C.
+   **Decisão**: o Ctrl+C mandou o sinal de parada ao processo principal; sem `--rm`, o contêiner existe, parado.
+   **Efeito**: um novo `podman run --name web ...` falha porque o nome já está em uso. Remova o antigo ou use `-d` desde o início.
 
-Fluxo sem raiz: criar o arquivo, `systemctl --user daemon-reload`, `systemctl --user start NOME.service`. Serviços de usuário param quando você sai da sessão; `loginctl enable-linger` evita isso.
+2. **Estado**: `api` e `db` foram criados sem `--net`, na sua conta da `workstation`. A `api` não encontra `db`.
+   **Decisão**: sem raiz e sem `--net`, ambos usam `pasta`, fora de qualquer rede compartilhada. Não adianta `podman network connect`.
+   **Efeito**: crie uma rede, recrie os dois com `--net` e use o nome `db` como host.
 
-Exemplo próprio deste repositório (não é o do livro), equivalente a um `podman run -d --name estudo-web -p 127.0.0.1:8081:8080 IMAGEM`:
+3. **Estado**: um painel administrativo deve ser acessível só de dentro da própria máquina.
+   **Decisão**: publique em `127.0.0.1:PORTA_HOST:PORTA_CONTEINER`.
+   **Efeito**: `curl http://127.0.0.1:PORTA_HOST` funciona no host; o acesso pelo IP da máquina, não.
 
-```ini
-# ~/.config/containers/systemd/estudo-web.container
-[Unit]
-Description=Servidor HTTP de estudo
+4. **Estado**: você roda `podman exec -e DEBUG=1 app env` e vê `DEBUG=1`. Depois o aplicativo continua sem modo debug.
+   **Decisão**: `exec -e` só afeta o processo do `exec`. O processo principal foi iniciado com o ambiente do `run`.
+   **Efeito**: para mudar o ambiente do aplicativo, recrie o contêiner com `-e` no `podman run`.
 
-[Container]
-ContainerName=estudo-web
-Image=registry.lab.example.com:8443/ubi9/httpd-24
-PublishPort=127.0.0.1:8081:8080
+## Prática orientada
 
-[Install]
-WantedBy=default.target
-```
+Faça os exercícios na ordem, na `workstation`, como o usuário padrão do curso. Cada um começa com `lab start` e termina com `lab finish` usando o identificador da tabela inicial. As imagens vêm do registro do curso, `registry.lab.example.com:8443`.
 
-O capítulo não tem exercício de Quadlet. Se quiser testar, faça fora de qualquer atividade e remova o arquivo depois, seguido de novo `daemon-reload`.
+| Exercício | Prepare | Decisões a tomar | Observe no terminal |
+| --- | --- | --- | --- |
+| 2.2 `basics-creating` (pp. 31–33) | Nada além do `lab start` | Quando usar `--rm`; quando usar `-d` | `podman ps` vazio depois de um comando curto; a porta `0.0.0.0:8080->8080/tcp` no `podman ps` do servidor em segundo plano |
+| 2.6 `basics-exposing` (pp. 42–45) | Leia os `Containerfile` e o `main.go` dos dois apps para descobrir as portas | Qual rede usar; como o app `cities` descobre o endereço do `times` | `dns_enabled` falso na rede `podman` e verdadeiro na rede criada; a mesma resposta por IP e por nome |
+| 2.8 `basics-accessing` (pp. 51–53) | Navegador ou `curl` na `workstation` | Ler o log no host ou dentro do contêiner | O 404 inicial; a linha do log que aponta o caminho errado; o conteúdo do diretório real |
+| 2.10 `basics-lifecycle` (pp. 61–63) | Nada além do `lab start` | `stop` com tempo de espera ou `kill` | `.State.Status` mudando de `running` para `exited`; o erro de `rm` sem `-f`; o aviso de SIGKILL no contêiner que ignora SIGTERM |
 
-## Exemplos para decidir
+Depois dos quatro exercícios, faça o **laboratório 2.11 (`basics-podman`, pp. 64–65) com consulta reduzida**: leia só o enunciado, feche o livro e trabalhe. Não abra a solução (pp. 66–68) antes de rodar `lab grade basics-podman`. Pontos de decisão a resolver sozinho:
 
-1. **Estado**: você roda `podman run IMG echo oi` três vezes e depois `podman ps`.
-   **Decisão**: a lista vem vazia, porque os três terminaram. Eles aparecem em `podman ps -a` como `Exited`.
-   **Efeito**: para não acumular contêineres de uso único, use `--rm`.
+- em que direção vai cada `podman cp` e qual lado leva o prefixo `CONTEINER:`;
+- o que precisa existir antes de criar um contêiner com `--net`;
+- por que o cliente consegue falar com o servidor pelo nome, e o que você checaria se não conseguisse.
 
-2. **Estado**: o contêiner `api` está na rede `back` e o `web` foi criado sem `--net`, como usuário comum.
-   **Decisão**: `web` não resolve `api`, e `podman network connect back web` falha por causa do modo `pasta`.
-   **Efeito**: recrie `web` com `--net back`.
+Ciclo: `lab start basics-podman`, laboratório, `lab grade basics-podman` (repita até passar), `lab finish basics-podman`. Rode o desafio autoral abaixo só depois do `lab finish`.
 
-3. **Estado**: um banco de dados de teste deve ser acessível só da sua máquina, nunca da rede da sala.
-   **Decisão**: publique com `-p 127.0.0.1:PORTA_HOST:PORTA_CONT`.
-   **Efeito**: `podman port` mostra `127.0.0.1` no lugar de `0.0.0.0`.
+## Armadilhas típicas e como confirmar a causa
 
-4. **Estado**: você rodou `podman exec -e DEBUG=1 app env` e quer que o aplicativo passe a ler `DEBUG`.
-   **Decisão**: não funciona; a variável existiu só no processo `env`. O aplicativo foi iniciado antes, sem ela.
-   **Efeito**: recrie o contêiner com `podman run -e DEBUG=1`.
+### "Could not resolve host" entre contêineres
 
-5. **Estado**: `podman stop app` demora exatos 10 segundos e mostra um aviso de `SIGKILL`.
-   **Decisão**: o processo ignora `SIGTERM`. O Podman esperou o prazo e forçou.
-   **Efeito**: o resultado é o mesmo de `kill`, com 10 s de espera. Ajuste com `--time` ou use `kill` quando a limpeza não importa.
+Sintoma: `curl http://outro-conteiner:PORTA` falha, e o `curl -s` retorna código 6.
 
-## Atividades oficiais
-
-Faça-as na ordem do livro, cada uma com `lab start` antes e `lab finish` depois.
-
-| Atividade | Identificador `lab` | Páginas | O que observar |
-| --- | --- | ---: | --- |
-| 2.2 Criação de contêineres | `basics-creating` | 31–33 | Depois de cada `podman run`, preveja se o contêiner aparece em `podman ps`. Repare na diferença entre parar com Ctrl+C um contêiner em primeiro plano e rodar com `-d` |
-| 2.4 Teste: redes de contêineres | (sem `lab`) | 37 (solução na 39) | Desenhe primeiro quais contêineres precisam se falar; o número de redes sai do desenho. Responda antes de abrir a solução |
-| 2.6 Serviços de rede conteinerizados | `basics-exposing` | 42–45 | Compare `dns_enabled` da rede padrão e da rede nova. Note que o `cities-app` chega ao `times-app` pela porta **do contêiner**, e você chega ao `cities-app` pela porta **publicada** |
-| 2.8 Acesso aos contêineres | `basics-accessing` | 51–53 | O diagnóstico parte do log, não de suposições: `podman cp` do log, leitura, depois `podman exec ls` para confirmar o caminho. Após corrigir, o servidor precisa de recarga para ler a configuração nova |
-| 2.10 Ciclo de vida | `basics-lifecycle` | 61–63 | Leia `.State.Status` e `.State.Running` depois de cada transição. No contêiner que ignora `SIGTERM`, cronometre o `stop --time=5` |
-| 2.11 Laboratório | `basics-podman` | 64–65 (solução em 66–68) | Faça com consulta reduzida: só a tabela de opções e a de redes deste capítulo. Rode `lab grade basics-podman` **antes** de `lab finish` |
-
-## Armadilha típica: "o outro contêiner não acha o meu pelo nome"
-
-Sintoma: `curl http://servidor:8080` de dentro de um contêiner responde `Could not resolve host` (código de saída 6 do `curl`), mesmo com `servidor` rodando.
-
-Causas possíveis, da mais comum à menos comum:
-
-1. O cliente foi criado sem `--net` (modo `pasta`, sem raiz) e não está em rede do Podman nenhuma.
-2. Os dois estão em redes diferentes.
-3. Estão na rede padrão `podman`, que não tem DNS.
-
-Como confirmar no terminal antes de mudar qualquer coisa:
+Confirme:
 
 ```bash
-podman inspect servidor cliente --format '{{.Name}}: {{range $rede, $_ := .NetworkSettings.Networks}}{{$rede}} {{end}}'
-podman network inspect <rede> --format '{{.Name}} dns={{.DNSEnabled}}'
+podman inspect CONTEINER --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}'
 ```
-
-A primeira linha lista as redes de cada contêiner (vazio indica `pasta`). A segunda mostra se a rede em comum tem DNS. Correção: os dois na mesma rede criada com `podman network create`; se o cliente está em `pasta`, recrie-o com `--net`.
-
-## Desafio autoral: servidor e cliente por nome
-
-**Onde**: `workstation`, usuário `student`. Faça **depois** de `lab grade basics-podman` e `lab finish basics-podman`, ou fora de qualquer atividade. Use só nomes com prefixo `estudo-` e a porta 8081 do host, para não colidir com a 8080 usada nas atividades.
-
-**Imagem**: `registry.lab.example.com:8443/ubi9/httpd-24`, a mesma do exercício 2.10 e do laboratório 2.11. Ela serve `/var/www/html` na porta 8080 e traz `curl`.
 
 ```bash
-IMG=registry.lab.example.com:8443/ubi9/httpd-24
+podman network inspect REDE --format '{{.DNSEnabled}}'
 ```
+
+Se os dois contêineres não aparecem em uma rede em comum, ou se a rede comum é a `podman` (DNS `false`), a causa é a rede, não o aplicativo. Se a lista de redes vier vazia, o contêiner está em `pasta` e precisa ser recriado com `--net`.
+
+### "Connection reset by peer" em `curl http://localhost:PORTA`
+
+Em contêiner sem raiz, `localhost` pode resolver para IPv6. O `pasta` aceita a conexão IPv6, mas o aplicativo só escuta IPv4, e a conexão é reiniciada (p. 40). Confirme repetindo com `curl -4 http://localhost:PORTA` ou `curl http://127.0.0.1:PORTA`: se funcionar, era isso.
+
+### Códigos de saída do `curl` como diagnóstico
+
+| Código | Significado | Causa provável neste capítulo |
+| --- | --- | --- |
+| 6 | Nome não resolvido | Rede sem DNS ou contêineres em redes diferentes |
+| 7 | Conexão recusada ou sem rota | Contêiner parado, porta errada, ou porta publicada só no loopback |
+| 0 | Sucesso | |
+
+Use `echo $?` logo depois do `curl -s`.
+
+## Desafio autoral: duas redes, um servidor
+
+**Quando**: depois de `lab finish basics-podman` (as imagens já estarão no cache local). Não há `lab start`; nada avaliado é afetado. Use só nomes com prefixo `estudo-`.
+
+**Onde**: `workstation`, usuário padrão do curso.
+
+**Imagens** (confirmadas nos exercícios 2.6 e 2.11):
+
+```bash
+WEB=registry.lab.example.com:8443/ubi9/httpd-24
+CLI=registry.lab.example.com:8443/ubi9/ubi-minimal:9.5
+```
+
+O que muda em relação ao laboratório: a porta do host é outra e está presa ao loopback, há duas redes em vez de uma, e você vai ligar um contêiner já em execução a uma segunda rede.
 
 **Tarefa**:
 
-1. Crie a rede `estudo-net` e confira se o DNS está habilitado nela e na rede padrão `podman`.
-2. Crie `estudo-web` em segundo plano, na rede `estudo-net`, publicando a porta 8080 do contêiner **somente** em `127.0.0.1:8081` do host.
-3. Crie no host um `index.html` com um texto seu e copie-o para `/var/www/html/` dentro de `estudo-web`. Acesse pelo host.
-4. Crie `estudo-cli` com a mesma imagem, em segundo plano, **sem** `--net`.
-5. Antes de cada verificação, **escreva sua previsão**:
-   - `estudo-cli` consegue `curl http://estudo-web:8080`?
-   - `podman network connect estudo-net estudo-cli` funciona?
-   - `podman inspect estudo-web -f '{{.NetworkSettings.Networks.estudo-net.IPAddress}}'` funciona?
-   - depois de recriar `estudo-cli` com `--net estudo-net`, o `curl` pelo nome funciona? E `curl http://estudo-web:8081`?
-   - uma variável passada com `podman exec -e` aparece em um segundo `podman exec`?
-   - depois de `podman stop` e `podman restart` em `estudo-web`, seu `index.html` ainda é servido?
-   - `podman rm estudo-web` com o contêiner rodando funciona?
-6. Execute cada verificação e compare com a previsão.
-7. Limpe tudo: contêineres, rede e o `index.html` do host.
+1. Crie as redes `estudo-back` e `estudo-front`.
+2. Crie o servidor `estudo-web` com `$WEB`, em segundo plano, **só** na rede `estudo-back`, publicando a porta 8080 do contêiner na porta **9080 do host, apenas no loopback**.
+3. Coloque no servidor uma página `index.html` com um texto seu, criada na `workstation`. A raiz de documentos dessa imagem é a mesma do laboratório 2.11.
+4. Antes de cada teste, escreva a previsão (funciona ou não, e qual código de saída do `curl -s`):
+   - a. do host, por `127.0.0.1:9080`;
+   - b. do host, pelo IP da `workstation` na porta 9080;
+   - c. de um contêiner temporário (`--rm`) com `$CLI` na rede `estudo-back`, por `http://estudo-web:8080`;
+   - d. o mesmo, na rede `estudo-front`;
+   - e. o mesmo, sem `--net`.
+5. Ligue `estudo-web` também à rede `estudo-front`, sem recriá-lo, e repita o teste d.
+6. Mostre os IPs de `estudo-web` nas duas redes em um único comando.
+7. Pare `estudo-web`, repita o teste a; inicie de novo e repita. A página continua lá?
+8. Limpe: remova o contêiner e as duas redes.
 
-**Critérios de aceite** (conferíveis no terminal):
+**Critérios de aceite**:
 
-- [ ] `podman network inspect` mostra DNS habilitado em `estudo-net` e desabilitado em `podman`.
-- [ ] `podman port estudo-web` mostra `8080/tcp -> 127.0.0.1:8081`.
-- [ ] `curl -4 http://localhost:8081` no host devolve o seu texto.
-- [ ] Com `estudo-cli` sem `--net`, o `curl` pelo nome falha e o `network connect` é recusado; você explica por quê.
-- [ ] Você obtém o IP de `estudo-web` em `estudo-net` com um template que funciona com hífen.
-- [ ] Com `estudo-cli` recriado em `estudo-net`, `curl http://estudo-web:8080` devolve o seu texto.
-- [ ] O texto continua sendo servido depois de `stop`/`restart`.
+- [ ] `podman port estudo-web` mostra `8080/tcp -> 127.0.0.1:9080`.
+- [ ] Teste a retorna seu texto; teste b falha com código 7.
+- [ ] Teste c retorna seu texto; testes d e e falham com código 6 (antes do passo 5).
+- [ ] Depois do passo 5, o teste d retorna seu texto.
+- [ ] Um único `podman inspect` lista as duas redes com dois IPs diferentes.
+- [ ] Com o contêiner parado, o teste a falha com 7; depois do `start`, a página continua lá.
 - [ ] `podman ps -a --filter name=estudo-` e `podman network ls --filter name=estudo-` terminam vazios.
+- [ ] Você explica cada falha com suas palavras: qual camada (nome, rede ou porta) impediu a conexão.
 
 <details>
 <summary>Pista 1</summary>
 
-Publicação limitada ao host: `-p 127.0.0.1:8081:8080`. Para copiar para dentro: `podman cp index.html estudo-web:/var/www/html/`. O cliente precisa de um processo que não termine: a própria imagem `httpd-24` já roda o servidor indefinidamente, então basta `podman run -d`.
+O formato de porta com endereço tem três partes: `IP_HOST:PORTA_HOST:PORTA_CONTEINER`. A raiz de documentos do `httpd-24` é `/var/www/html/`. Para descobrir o IP da `workstation`, use `hostname -I` (no laboratório, a tabela da p. 8 também informa).
 
 </details>
 
 <details>
 <summary>Pista 2</summary>
 
-O `curl` dentro do cliente sai por `podman exec estudo-cli curl -s -m 3 URL`. O `-m 3` evita esperar muito quando a conexão não vai dar certo. Para o IP com hífen no nome da rede: `{{(index .NetworkSettings.Networks "estudo-net").IPAddress}}`.
+Um contêiner temporário que só roda o `curl` é `podman run --rm --net REDE $CLI curl -s URL`. Para ver o código de saída, rode `echo $?` em seguida. Para uma segunda rede, use `podman network connect`.
 
 </details>
 
 <details>
 <summary>Pista 3</summary>
 
-Entre contêineres não existe a porta 8081: ela só existe no host. Na rede `estudo-net`, `estudo-web` escuta na 8080.
+Para listar todas as redes e IPs de uma vez, percorra o mapa com `range` no template Go: `{{range $nome, $rede := .NetworkSettings.Networks}}...{{end}}`.
 
 </details>
 
@@ -276,109 +253,101 @@ Entre contêineres não existe a porta 8081: ela só existe no host. Na rede `es
 <summary>Resolução comentada</summary>
 
 ```bash
-IMG=registry.lab.example.com:8443/ubi9/httpd-24
+WEB=registry.lab.example.com:8443/ubi9/httpd-24
+CLI=registry.lab.example.com:8443/ubi9/ubi-minimal:9.5
 
-# 1. Rede com DNS
-podman network create estudo-net
-podman network inspect podman estudo-net --format '{{.Name}} dns={{.DNSEnabled}}'
-# Saída esperada: "podman dns=false" e "estudo-net dns=true".
+# 1. Redes com DNS habilitado
+podman network create estudo-back
+podman network create estudo-front
 
-# 2. Servidor publicado só no loopback
-podman run -d --name estudo-web --net estudo-net -p 127.0.0.1:8081:8080 "$IMG"
+# 2. Servidor só na rede de trás, porta presa ao loopback
+podman run -d --name estudo-web --net estudo-back \
+  -p 127.0.0.1:9080:8080 "$WEB"
 podman port estudo-web
-# Saída esperada: 8080/tcp -> 127.0.0.1:8081
+# Saída esperada: 8080/tcp -> 127.0.0.1:9080
 
-# 3. Conteúdo copiado para a camada do contêiner
-echo '<h1>estudo do capitulo 2</h1>' > ~/estudo-index.html
+# 3. Página própria
+echo '<h1>estudo DO188 cap 2</h1>' > ~/estudo-index.html
 podman cp ~/estudo-index.html estudo-web:/var/www/html/index.html
-curl -4 -s http://localhost:8081
-# Saída esperada: <h1>estudo do capitulo 2</h1>
 
-# 4. Cliente sem --net (modo pasta, sem raiz)
-podman run -d --name estudo-cli "$IMG"
+# 4a. Host pelo loopback: funciona
+curl -s http://127.0.0.1:9080; echo " rc=$?"
 
-# 5a. Nome não resolve
-podman exec estudo-cli curl -s -m 3 http://estudo-web:8080; echo "rc=$?"
-# Saída esperada: rc=6 (Could not resolve host). O cliente não está em estudo-net.
+# 4b. Host pelo IP da máquina: a porta não escuta ali
+curl -s --max-time 3 http://$(hostname -I | awk '{print $1}'):9080; echo " rc=$?"
+# Saída esperada: rc=7
 
-# 5b. Não dá para ligar um contêiner pasta a uma rede bridge
-podman network connect estudo-net estudo-cli
-# Saída esperada: Error: "pasta" is not supported: invalid network mode
+# 4c. Mesma rede: o nome resolve
+podman run --rm --net estudo-back "$CLI" curl -s http://estudo-web:8080; echo " rc=$?"
 
-# 5c. Template e hífen
-podman inspect estudo-web -f '{{.NetworkSettings.Networks.estudo-net.IPAddress}}'
-# Saída esperada: erro de template (bad character U+002D '-').
-podman inspect estudo-web -f '{{(index .NetworkSettings.Networks "estudo-net").IPAddress}}'
-# Saída esperada: um IP privado da rede, por exemplo 10.89.x.y.
+# 4d. Outra rede: o nome não existe ali
+podman run --rm --net estudo-front "$CLI" curl -s --max-time 3 http://estudo-web:8080; echo " rc=$?"
+# Saída esperada: rc=6
 
-# 5d. Recriar o cliente na rede certa
-podman rm -f estudo-cli
-podman run -d --name estudo-cli --net estudo-net "$IMG"
-podman exec estudo-cli curl -s -m 3 http://estudo-web:8080
-# Saída esperada: <h1>estudo do capitulo 2</h1>
-podman exec estudo-cli curl -s -m 3 http://estudo-web:8081; echo "rc=$?"
-# Saída esperada: rc diferente de 0 (conexão recusada). A 8081 só existe no host.
+# 4e. Sem --net (pasta): também sem DNS de contêineres
+podman run --rm "$CLI" curl -s --max-time 3 http://estudo-web:8080; echo " rc=$?"
+# Saída esperada: rc=6
 
-# 5e. Variável de exec vale só para aquele processo
-podman exec -e FASE=teste estudo-cli printenv FASE
-podman exec estudo-cli printenv FASE; echo "rc=$?"
-# Saída esperada: "teste" na primeira; nada e rc=1 na segunda.
+# 5. Segunda rede sem recriar (funciona porque estudo-web já está em uma bridge)
+podman network connect estudo-front estudo-web
+podman run --rm --net estudo-front "$CLI" curl -s http://estudo-web:8080; echo " rc=$?"
 
-# 5f. stop/restart preserva a camada do contêiner
+# 6. Todas as redes e IPs
+podman inspect estudo-web \
+  --format '{{range $nome, $rede := .NetworkSettings.Networks}}{{$nome}}={{$rede.IPAddress}} {{end}}'
+# Saída esperada: estudo-back=10.89.x.y estudo-front=10.89.z.w
+
+# 7. stop/start preserva a camada do contêiner
 podman stop estudo-web
-podman inspect estudo-web --format '{{.State.Status}} {{.State.Running}}'
-# Saída esperada: exited false
-podman restart estudo-web
-curl -4 -s http://localhost:8081
-# Saída esperada: o seu texto. É o mesmo contêiner, com a mesma camada.
+curl -s --max-time 3 http://127.0.0.1:9080; echo " rc=$?"     # rc=7
+podman start estudo-web
+curl -s http://127.0.0.1:9080; echo " rc=$?"                  # sua página, rc=0
 
-# 5g. rm recusa contêiner em execução
-podman rm estudo-web
-# Saída esperada: Error: cannot remove container ... as it is running ...
-
-# 7. Limpeza
-podman rm -f estudo-web estudo-cli
-podman network rm estudo-net
-rm ~/estudo-index.html
+# 8. Limpeza
+podman rm -f estudo-web
+podman network rm estudo-back estudo-front
+rm -f ~/estudo-index.html
 podman ps -a --filter name=estudo-
 podman network ls --filter name=estudo-
-# Saída esperada: só os cabeçalhos.
 ```
 
-Explicação: a resolução por nome é um serviço da rede criada com `podman network create`, não do Podman em geral. Um contêiner sem raiz criado sem `--net` usa `pasta`, fica fora de qualquer rede do Podman e não pode ser ligado a uma depois. A porta publicada (`8081`) é um encaminhamento do host para o contêiner; entre contêineres vale a porta em que o serviço escuta (`8080`). O `index.html` copiado mora na camada do contêiner: resiste a `stop`/`restart` e sumiria com `rm`. Variáveis de `exec -e` pertencem ao processo do `exec`, não ao contêiner.
+Explicação:
+
+- 4b falha na **porta**: ela só escuta no loopback.
+- 4d e 4e falham no **nome**: o DNS de uma rede do Podman só conhece contêineres daquela rede, e o modo `pasta` não participa de nenhuma.
+- O passo 5 funciona porque `estudo-web` já estava em uma rede bridge. Um contêiner criado sem `--net` (em `pasta`) daria o erro de modo de rede não suportado.
+- A página sobrevive ao `stop`/`start` porque está na camada do contêiner, que só some com `rm` (capítulo 1).
+
+Se a página de teste do Apache aparecer em vez da sua, confira o destino do `podman cp`.
 
 </details>
 
 ## Perguntas de recuperação
 
-1. Por que `podman ps` vem vazio logo depois de `podman run IMG echo oi`, e onde esse contêiner aparece?
-2. Qual a diferença de alcance entre `-p 8080:8080` e `-p 127.0.0.1:8080:8080`?
-3. Por que dois contêineres na rede padrão `podman` não se acham pelo nome?
-4. O que acontece ao tentar `podman network connect` em um contêiner sem raiz criado sem `--net`, e qual é a correção?
-5. Qual combinação de opções do `podman exec` dá um shell que se comporta como terminal normal, e o que falta em cada opção isolada?
-6. Um arquivo copiado com `podman cp` para dentro do contêiner sobrevive a `restart`? E a `rm` seguido de `run`?
-7. Que sinais `stop` e `kill` enviam, e quanto tempo `stop` espera por padrão?
-8. Em que diretório fica um arquivo Quadlet de usuário, e qual comando faz o systemd enxergá-lo?
+1. Qual a diferença prática entre `podman run --rm` e `podman run` sem `--rm` depois que o processo termina?
+2. Por que dois contêineres na rede padrão `podman` não se encontram pelo nome?
+3. Você criou um contêiner sem `--net` na sua conta de usuário. O que acontece se tentar `podman network connect`, e qual a solução?
+4. Em `-p 127.0.0.1:9080:8080`, o que cada parte significa, e quem consegue acessar?
+5. Uma variável passada em `podman exec -e` fica visível para o aplicativo principal? Por quê?
+6. Qual a diferença entre `podman stop` e `podman kill`, e quando o `stop` acaba mandando SIGKILL?
+7. Onde fica um arquivo Quadlet de usuário, e qual comando o systemd precisa depois de você criá-lo?
 
 ## Critérios de domínio
 
-- [ ] Resolve as cinco situações de "Exemplos para decidir" sem reler os conceitos.
-- [ ] Acerta o teste 2.4 antes de consultar a solução e justifica o número de redes.
-- [ ] Faz o laboratório 2.11 com `lab grade` passando, usando só as tabelas deste capítulo.
-- [ ] Completa o desafio autoral sem abrir as pistas, com todas as previsões registradas.
-- [ ] Diagnostica "nome não resolve" com os dois comandos da armadilha antes de mudar qualquer coisa.
+- [ ] `lab grade basics-podman` passa sem você ter aberto a solução.
+- [ ] O desafio autoral é concluído com todas as previsões escritas antes e no máximo uma pista consultada.
+- [ ] Diante de um `curl` falhando entre contêineres, você diz se o problema é nome, rede ou porta usando o código de saída e um `inspect`.
+- [ ] Você cria, para, reinicia e remove um contêiner e diz o estado em cada passo sem rodar `podman ps`.
 
 Se travar:
 
-- opções do `podman run` e estado em `ps -a`: releia a tabela de opções (livro pp. 27–29) e refaça os passos 1 e 2 do exercício 2.2;
-- DNS e redes: releia "Redes do Podman" (livro pp. 34–36), refaça os passos 2 e 3 do exercício 2.6 e os passos 5a a 5d do desafio;
-- portas: releia "Encaminhamento de portas" (livro p. 40) e compare `podman port` com e sem `127.0.0.1`;
-- `exec` e `cp`: releia a tabela de `exec` (livro pp. 47–49) e refaça o exercício 2.8;
-- ciclo de vida: releia a tabela de ciclo de vida (livro pp. 57–58) e refaça o passo 7 do exercício 2.10.
+- rede e DNS: releia "Redes do Podman" (livro pp. 34–36) e refaça o exercício 2.6;
+- portas: releia "Encaminhamento de portas" (pp. 40–41) e o exemplo 3;
+- `exec` e `cp`: refaça o exercício 2.8;
+- estados e sinais: refaça o exercício 2.10 e confira a tabela "Ciclo de vida".
 
 ## Registro de execução
 
-- Desafio autoral: sequência verificada fora do laboratório oficial, como root, com Podman 4.9.3 em Ubuntu 24.04. Como `registry.lab.example.com` só existe no laboratório, o servidor foi substituído por `docker.io/library/busybox` (`httpd` na porta 8080) e o cliente por `docker.io/redhat/ubi9`. Observado: DNS `false` na rede `podman` e `true` na rede criada; `podman port` com `127.0.0.1:8081`; `curl` pelo nome com código 6 fora da rede e com sucesso dentro dela; erro de template com hífen e IP obtido com `index`; variável de `exec -e` ausente no `exec` seguinte; conteúdo preservado após `stop`/`restart`; `rm` recusado com o contêiner rodando; limpeza completa.
-- Diferença de ambiente: como root, o contêiner sem `--net` caiu na rede padrão `podman`, e `podman network connect` **funcionou**. O erro `"pasta" is not supported: invalid network mode` foi confirmado como usuário comum, com um contêiner em modo `pasta`. No laboratório (Podman 5, sem raiz) espera-se o comportamento descrito na resolução; confira lá e registre em [PROGRESSO.md](../../PROGRESSO.md).
-- Quadlet: exemplo não executado (o ambiente de verificação não tinha systemd de usuário).
-- Exercícios 2.2, 2.6, 2.8, 2.10 e laboratório 2.11: **não executados** pelo autor do material; dependem do ambiente do curso.
+- Desafio autoral: sequência verificada **fora** do laboratório oficial, como root, com Podman 4.9.3 em Ubuntu 24.04, usando `docker.io/library/busybox` (servidor `httpd` na porta 8080) e `docker.io/redhat/ubi9-minimal` (cliente) no lugar das imagens do curso. Observados: `dns_enabled` falso na rede `podman` e verdadeiro nas redes criadas; códigos 0, 6 e 7 nos testes previstos; `network connect` sem recriar; os dois IPs no `inspect` com `range`; a falha do template com hífen e a alternativa com `index`; `exec -e` sem efeito no `exec` seguinte; página preservada após `stop`/`start`.
+- **Não verificado**: comportamento sem raiz com `pasta` (Podman 5) e as imagens `httpd-24` e `ubi-minimal:9.5` do registro do curso. Confira no laboratório e registre em [PROGRESSO.md](../../PROGRESSO.md).
+- Exercícios 2.2, 2.6, 2.8, 2.10 e laboratório 2.11: dependem do ambiente oficial; não executados pelo autor.

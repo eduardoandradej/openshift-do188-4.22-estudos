@@ -140,10 +140,10 @@ Se o ID ou a data de criação mudaram, é outro contêiner, e a camada graváve
 
 **Onde**: `workstation`, terminal do usuário padrão do curso. Não há `lab start`; nenhuma atividade avaliada é afetada. Use somente os nomes `estudo-a` e `estudo-b`.
 
-**Pré-requisito**: uma imagem com `sh`, `cat`, `ls`, `sleep` e `uname` já disponível no laboratório (uma imagem base UBI serve). Descubra uma com `podman images`. Se a lista estiver vazia, faça este desafio depois do exercício 2.2, reaproveitando a imagem usada lá. Guarde o nome em uma variável:
+**Pré-requisito**: uma imagem com `sh`, `cat`, `ls`, `sleep` e `uname`. O exercício 2.2 (p. 31) usa `registry.lab.example.com:8443/ubi10/ubi:10.0`, que atende. Se ela ainda não estiver no cache (`podman images`), o primeiro `podman run` faz o pull. Guarde o nome em uma variável:
 
 ```bash
-IMG=<imagem-disponivel-no-laboratorio>
+IMG=registry.lab.example.com:8443/ubi10/ubi:10.0
 ```
 
 **Tarefa**:
@@ -196,7 +196,7 @@ Redirecionamento (`>`) precisa de um shell dentro do contêiner: `podman exec <n
 <summary>Resolução comentada</summary>
 
 ```bash
-IMG=<imagem-disponivel-no-laboratorio>
+IMG=registry.lab.example.com:8443/ubi10/ubi:10.0
 
 # 1. Duas instâncias da mesma imagem
 podman run -d --name estudo-a "$IMG" sleep infinity
