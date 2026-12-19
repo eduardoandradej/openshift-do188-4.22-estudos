@@ -52,7 +52,7 @@ Use as videoaulas do curso para rever um tópico específico quando uma pergunta
 | 00 | [Ambiente de laboratório](capitulos/00-ambiente-de-laboratorio/README.md) | `00_introducao_e_ambiente.pdf` | 1–11 | Orientação da sala de aula e execução de laboratórios, pp. 8–11 | Disponível |
 | 01 | [Introdução aos contêineres](capitulos/01-introducao-aos-conteineres/README.md) | `01_introducao_aos_conteineres.pdf` | 12–24 | Testes 1.2 (p. 17) e 1.4 (p. 22) | Disponível |
 | 02 | [Noções básicas do Podman](capitulos/02-nocoes-basicas-do-podman/README.md) | `02_nocoes_basicas_do_podman.pdf` | 25–69 | Exercícios 2.2 `basics-creating`, 2.6 `basics-exposing`, 2.8 `basics-accessing`, 2.10 `basics-lifecycle`; laboratório 2.11 `basics-podman` (com `lab grade`) | Disponível |
-| 03 | Imagens de contêiner | `03_imagens_de_conteiner.pdf` | 70–95 | Exercícios 3.2, 3.4; laboratório 3.5 | Falta o PDF |
+| 03 | [Imagens de contêiner](capitulos/03-imagens-de-conteiner/README.md) | `03_imagens_de_conteiner.pdf` | 70–95 | Exercícios 3.2 `images-basics`, 3.4 `images-managing`; laboratório 3.5 `images-lab` (avaliação contínua e `lab grade`) | Disponível |
 | 04 | Imagens personalizadas | `04_imagens_personalizadas.pdf` | 96–139 | Exercícios 4.2, 4.4, 4.6; laboratório 4.7 | Falta o PDF |
 | 05 | Persistência de dados | `05_persistencia_de_dados.pdf` | 140–168 | Exercícios 5.2, 5.4; laboratório 5.5 | Falta o PDF |
 | 06 | Solução de problemas | `06_solucao_de_problemas.pdf` | 169–198 | Exercícios 6.2, 6.4; laboratório 6.5 | Falta o PDF |

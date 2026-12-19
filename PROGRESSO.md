@@ -7,7 +7,7 @@ Registre uma linha por sessão de estudo. Em "Resultado", anote o que conseguiu 
 | 00 | Ambiente de laboratório | Disponível | | | |
 | 01 | Introdução aos contêineres | Disponível | | | |
 | 02 | Noções básicas do Podman | Disponível | | | |
-| 03 | Imagens de contêiner | Aguardando PDF | | | |
+| 03 | Imagens de contêiner | Disponível | | | |
 | 04 | Imagens personalizadas | Aguardando PDF | | | |
 | 05 | Persistência de dados | Aguardando PDF | | | |
 | 06 | Solução de problemas | Aguardando PDF | | | |
@@ -29,3 +29,7 @@ Marque somente o que foi executado de fato no laboratório oficial.
 - [ ] 2.10 Exercício: Ciclo de vida (`basics-lifecycle`)
 - [ ] 2.11 Laboratório: Noções básicas do Podman (`basics-podman`), `lab grade` aprovado sem abrir a solução
 - [ ] Desafio autoral do capítulo 2 (duas redes, um servidor)
+- [ ] 3.2 Exercício: Registros de imagens (`images-basics`)
+- [ ] 3.4 Exercício: Gerenciamento de imagens (`images-managing`)
+- [ ] 3.5 Laboratório: Imagens de contêiner (`images-lab`), `lab grade` aprovado sem abrir a solução
+- [ ] Desafio autoral do capítulo 3 (o backup que perde o manual)
