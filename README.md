@@ -103,3 +103,9 @@ credencial ou dado da cópia do livro; páginas e identificadores `lab` só depo
 verificados; execução registrada com local e versão.
 
 Modelos para novos capítulos: [modelos/](modelos/).
+
+## Licença
+
+O conteúdo autoral deste repositório é distribuído sob a [Apache License 2.0](LICENSE).
+A licença cobre apenas o material próprio do repositório; marcas, cursos e
+materiais da Red Hat pertencem aos respectivos titulares e não estão incluídos.
