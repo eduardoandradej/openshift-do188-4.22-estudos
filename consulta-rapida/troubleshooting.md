@@ -19,6 +19,14 @@
 | Build refaz tudo a cada mudança | Ordem de instruções ruim | Primeira linha sem `Using cache` | [4.3](../capitulos/04-imagens-personalizadas/4.3-instrucoes-avancadas.md) |
 | `cannot setresuid` | Sem intervalos subuid/subgid | `grep USUARIO /etc/subuid /etc/subgid` | [4.5](../capitulos/04-imagens-personalizadas/4.5-podman-sem-raiz.md) |
 | Não abre porta < 1024 sem raiz | Portas privilegiadas | Use porta alta + `-p` | [4.5](../capitulos/04-imagens-personalizadas/4.5-podman-sem-raiz.md) |
+| Bind dá "permissão negada" ou 404 | Rótulo SELinux ou permissões | `ls -Zd DIR`; `podman unshare ls -l DIR` → `:Z`/`:z` ou ajustar modo | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md) |
+| Imagem não diminuiu após limpar cache | Limpeza em `RUN` separado | `podman image tree I` | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md) |
+| Banco vazio após recriar o contêiner | Sem volume no diretório de dados | `podman inspect C --format '{{.Mounts}}'` | [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) |
+| Banco restaurado de `volume export` não inicia | Exportado com o banco rodando | Exporte parado ou use `pg_dump` | [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) |
+| `-p` certo e sem resposta | Aplicativo escuta em `127.0.0.1` ou em outra porta | Log do aplicativo; `podman port C`; `nsenter ... ss -pant` | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
+| Contêiner em `Created` e logs vazios | Comando/entrypoint inválido; nunca executou | `podman inspect C --format '{{.State.Error}}'`; `podman events` | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
+| Logs vazios com o processo rodando | Saída em buffer (ex.: Python sem `-u`) | `python3 -u` ou `PYTHONUNBUFFERED=1` | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
+| Depurador não conecta | `--inspect` escuta em `127.0.0.1` | Log: `Debugger listening on ws://...` | [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
 | `lab start` falha na API / `oc login` dá `error: EOF` | Cluster ainda iniciando | Aguardar até ~20 min e repetir | [Ambiente](../00-comecar-aqui/ambiente-oficial-red-hat.md) |
 
 ## Ordem de diagnóstico de conectividade

@@ -11,18 +11,18 @@
 | 2 | ✅ p. 25–69 | ✅ 2.1, 2.3, 2.5, 2.7, 2.9 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 3 | ✅ p. 70–95 | ✅ 3.1, 3.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 4 | ✅ p. 96–139 | ✅ 4.1, 4.3, 4.5 | ✅ | ✅ | ✅ | Fora do lab oficial (exceto item i) |
-| 5 | ⏳ (p. 140–168) | | | | | |
-| 6 | ⏳ (p. 169–198) | | | | | |
+| 5 | ✅ p. 140–168 | ✅ 5.1, 5.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
+| 6 | ✅ p. 169–198 | ✅ 6.1, 6.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 7 | ⏳ (p. 199–231) | | | | | |
 | 8 | ⏳ (p. 232–265) | | | | | |
 | 9 | ⏳ (p. 266–278) | | | | | |
 
 ## Ambiente de verificação dos desafios
 
-Os desafios dos capítulos 1 a 4 foram executados **fora** do laboratório oficial:
+Os desafios dos capítulos 1 a 6 foram executados **fora** do laboratório oficial:
 container de desenvolvimento, usuário root, Ubuntu 24.04, **Podman 4.9.3** e Skopeo,
 com imagens públicas no lugar das do curso (`docker.io/redhat/ubi9-minimal`,
-`docker.io/library/busybox`). **Nada** foi executado no laboratório oficial
+`docker.io/library/busybox`; nos capítulos 5 e 6, `docker.io/library/postgres:16-alpine`, `python:3.12-alpine` e `node:22-alpine`). **Nada** foi executado no laboratório oficial
 (RHEL 10, Podman 5, sem raiz). Diferenças esperadas lá: modo de rede `pasta`, mapeamento
 de usuários sem raiz e as imagens de `registry.lab.example.com:8443`.
 
@@ -40,10 +40,13 @@ de usuários sem raiz e as imagens de `registry.lab.example.com:8443`.
 | `custom-containerfiles`, `custom-advanced`, `custom-rootless` (usa `sudo`); lab `custom-lab` com `lab grade` e avaliação contínua | PDF p. 101–138 |
 | Registro das atividades de Podman: `registry.lab.example.com:8443` | Exercícios dos cap. 2–4 |
 | Podman 5: rede sem raiz padrão é `pasta` (antes `slirp4netns`) | PDF p. 35–36 |
+| `persisting-mounting`, `persisting-databases`; lab `persisting-lab` com `lab grade` | PDF p. 147–167 |
+| Imagens de banco do cap. 5: `rhel9/postgresql-13:1`, `rhel9/postgresql-15:latest` | Exercícios do cap. 5 |
+| `troubleshooting-logging`, `troubleshooting-debugging` (VSCodium e Node.js); lab `troubleshooting-lab` com `lab grade` e avaliação contínua | PDF p. 174–197 |
 
 ## Próximos passos
 
-1. Receber o PDF do Capítulo 5 e desenvolvê-lo neste mesmo padrão.
+1. Receber o PDF do Capítulo 7 e desenvolvê-lo neste mesmo padrão.
 2. Ao executar os laboratórios oficiais, registrar no [diário](diario-de-laboratorios.md)
    e atualizar a coluna "Desafio verificado".
 3. Confirmar as áreas do EX188 na página oficial (ver [objetivos](objetivos-de-aprendizagem.md)).

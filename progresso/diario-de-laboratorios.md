@@ -43,6 +43,14 @@ tokens nem saídas que contenham credenciais.
 | 4.6 | Exercício `custom-rootless` | | | |
 | 4.7 | Lab `custom-lab` (grade) | | | |
 | — | Desafio cap. 4 | | | |
+| 5.2 | Exercício `persisting-mounting` | | | |
+| 5.4 | Exercício `persisting-databases` | | | |
+| 5.5 | Lab `persisting-lab` (grade) | | | |
+| — | Desafio cap. 5 | | | |
+| 6.2 | Exercício `troubleshooting-logging` | | | |
+| 6.4 | Exercício `troubleshooting-debugging` | | | |
+| 6.5 | Lab `troubleshooting-lab` (grade + avaliação contínua) | | | |
+| — | Desafio cap. 6 | | | |
 
 ## Entradas
 

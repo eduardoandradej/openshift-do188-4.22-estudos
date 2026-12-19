@@ -101,5 +101,40 @@ Referência rápida dos capítulos 1 a 4. Cada linha aponta para a lição que e
 | Criar intervalos | `sudo usermod --add-subuids A-B --add-subgids A-B USUARIO` |
 | Aplicar | `podman system migrate` |
 
+## Volumes e montagens ([5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Criar / listar / detalhes | `podman volume create V` · `podman volume ls` · `podman volume inspect V --format '{{.Mountpoint}}'` |
+| Popular / copiar | `podman volume import V arq.tar.gz` · `podman volume export V --output arq.tar` |
+| Remover | `podman volume rm V` · `podman volume prune` |
+| Volume | `-v V:/dest` · `--mount type=volume,source=V,destination=/dest` |
+| Montagem bind | `-v ./dir:/dest:Z` (exclusivo) · `:z` (compartilhado) · `:ro,Z` |
+| `tmpfs` | `--mount type=tmpfs,tmpfs-size=512M,destination=/dest` |
+| Permissões como o contêiner vê | `podman unshare ls -l DIR` |
+| Rótulo SELinux | `ls -Zd DIR` (esperado `container_file_t`) |
+
+## Bancos de dados ([5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Carregar SQL no contêiner | `podman cp arq.sql C:/tmp/` → `podman exec C psql -d BANCO -f /tmp/arq.sql` |
+| Cliente efêmero na rede | `podman run --rm --network R -v ./arq.sql:/tmp/arq.sql:Z IMG psql -h C ...` |
+| Backup lógico | `podman exec C pg_dump -Fc BANCO -f /tmp/b.dump` → `podman cp C:/tmp/b.dump .` |
+
+## Diagnóstico ([6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) · [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Estado e código de saída | `podman ps -a` |
+| Logs | `podman logs C` · `-f` · `--tail N` |
+| Erro de quem nunca iniciou | `podman inspect C --format '{{.State.Error}}'` |
+| Redes do contêiner | `podman inspect C --format '{{.NetworkSettings.Networks}}'` |
+| DNS da rede | `podman network inspect R --format '{{.DNSEnabled}}'` |
+| Portas em escuta sem `ss` na imagem | `sudo nsenter -n -t "$(podman inspect C --format '{{.State.Pid}}')" ss -pant` |
+| Eventos | `podman events --stream=false --filter type=container --filter event=create --since 10m` |
+| Onde ficam os eventos | `podman info --format '{{.Host.EventLogger}}'` |
+| Depurador Node.js acessível | `-p 127.0.0.1:9229:9229 ... node --inspect=0.0.0.0:9229 app.js` |
+
 ---
 [Índice geral](../README.md)

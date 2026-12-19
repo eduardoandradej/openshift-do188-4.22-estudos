@@ -16,6 +16,12 @@ dos alertas do próprio livro.
 | 8 | Imagem importada não sobe | `import` perde `Cmd`/`Entrypoint` | [3.3](../capitulos/03-imagens-de-conteiner/3.3-gerenciamento-de-imagens.md) |
 | 9 | Variável vazia apesar do `--build-arg` | `ARG` global não repetido no estágio | [4.3](../capitulos/04-imagens-personalizadas/4.3-instrucoes-avancadas.md) |
 | 10 | `cannot setresuid` | Usuário sem intervalos em `/etc/subuid`/`subgid` | [4.5](../capitulos/04-imagens-personalizadas/4.5-podman-sem-raiz.md) |
+| 11 | Montagem bind dá "permissão negada" | Rótulo SELinux do diretório (falta `:Z`/`:z`) ou permissões vistas pelo usuário do contêiner | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md) |
+| 12 | Imagem não diminui após limpar cache | Limpeza num `RUN` separado; os arquivos seguem na camada anterior | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md) |
+| 13 | Banco vazio após recriar o contêiner | Diretório de dados sem volume nomeado | [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) |
+| 14 | `-p` correto e mesmo assim sem resposta | Aplicativo escutando em `127.0.0.1` dentro do contêiner, ou porta do mapeamento diferente da do aplicativo | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
+| 15 | `podman logs` vazio | O contêiner nunca executou (ver `.State.Error` e eventos) ou a saída está em buffer (Python sem `-u`) | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
+| 16 | Depurador não conecta | `--inspect` sem endereço escuta só em `127.0.0.1` | [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
 
 ## Minhas dificuldades
 

@@ -39,8 +39,8 @@ Desenvolvedores e engenheiros de confiabilidade de sites (SRE) que estão começ
 | 2 | Noções básicas do Podman | [✅](../capitulos/02-nocoes-basicas-do-podman/README.md) |
 | 3 | Imagens de contêiner | [✅](../capitulos/03-imagens-de-conteiner/README.md) |
 | 4 | Imagens personalizadas de contêiner | [✅](../capitulos/04-imagens-personalizadas/README.md) |
-| 5 | Como tornar dados persistentes | ⏳ aguardando PDF |
-| 6 | Solução de problemas de contêineres | ⏳ aguardando PDF |
+| 5 | Como tornar dados persistentes | [✅](../capitulos/05-persistencia-de-dados/README.md) |
+| 6 | Solução de problemas de contêineres | [✅](../capitulos/06-solucao-de-problemas/README.md) |
 | 7 | Aplicativos de vários contêineres com Compose | ⏳ aguardando PDF |
 | 8 | Orquestração de contêineres com OpenShift e Kubernetes | ⏳ aguardando PDF |
 | 9 | Revisão abrangente | ⏳ aguardando PDF |

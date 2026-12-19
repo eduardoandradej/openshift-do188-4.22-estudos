@@ -70,7 +70,7 @@ mindmap
 
 ## Próximo passo
 
-Capítulo 5 — Como tornar dados persistentes: ⏳ aguardando o PDF.
+[Capítulo 5 — Como tornar dados persistentes](../05-persistencia-de-dados/README.md)
 
 ---
-[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Índice geral →](../../README.md)
+[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Próximo: Capítulo 5 →](../05-persistencia-de-dados/README.md)

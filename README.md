@@ -50,8 +50,8 @@ flowchart LR
 | [Capítulo 2](capitulos/02-nocoes-basicas-do-podman/README.md) | Noções básicas do Podman | 4 exercícios · 1 teste · lab `basics-podman` | ✅ |
 | [Capítulo 3](capitulos/03-imagens-de-conteiner/README.md) | Imagens de contêiner | 2 exercícios · lab `images-lab` | ✅ |
 | [Capítulo 4](capitulos/04-imagens-personalizadas/README.md) | Imagens personalizadas de contêiner | 3 exercícios · lab `custom-lab` | ✅ |
-| Capítulo 5 | Como tornar dados persistentes (PDF p. 140–168) | — | ⏳ aguardando PDF |
-| Capítulo 6 | Solução de problemas de contêineres (PDF p. 169–198) | — | ⏳ aguardando PDF |
+| [Capítulo 5](capitulos/05-persistencia-de-dados/README.md) | Como tornar dados persistentes | 2 exercícios · lab `persisting-lab` | ✅ |
+| [Capítulo 6](capitulos/06-solucao-de-problemas/README.md) | Solução de problemas de contêineres | 2 exercícios · lab `troubleshooting-lab` | ✅ |
 | Capítulo 7 | Aplicativos de vários contêineres com Compose (PDF p. 199–231) | — | ⏳ aguardando PDF |
 | Capítulo 8 | Orquestração com OpenShift e Kubernetes (PDF p. 232–265) | — | ⏳ aguardando PDF |
 | Capítulo 9 | Revisão abrangente (PDF p. 266–278) | — | ⏳ aguardando PDF |
@@ -87,7 +87,9 @@ repositório; os desafios foram verificados fora do laboratório oficial (detalh
 - [ ] Capítulo 2 — com `lab grade basics-podman` aprovado
 - [ ] Capítulo 3 — com `lab grade images-lab` aprovado
 - [ ] Capítulo 4 — com `lab grade custom-lab` aprovado
-- [ ] Capítulos 5 a 9 (quando disponíveis)
+- [ ] Capítulo 5 — com `lab grade persisting-lab` aprovado
+- [ ] Capítulo 6 — com `lab grade troubleshooting-lab` aprovado
+- [ ] Capítulos 7 a 9 (quando disponíveis)
 
 > O checklist detalhado está em [progresso/checklist-geral.md](progresso/checklist-geral.md).
 

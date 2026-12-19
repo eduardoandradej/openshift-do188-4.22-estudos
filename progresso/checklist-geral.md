@@ -39,7 +39,21 @@ Marque quando **você** concluir. Cada linha aponta para o material corresponden
 - [ ] Lab `custom-lab` com `lab grade` aprovado
 - [ ] [Desafio](../capitulos/04-imagens-personalizadas/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/04-imagens-personalizadas/REVISAO.md)
 
-## Capítulos 5 a 9
+## Capítulo 5 — Como tornar dados persistentes
+
+- [ ] [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md) · [ ] `persisting-mounting`
+- [ ] [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) · [ ] `persisting-databases`
+- [ ] Lab `persisting-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/05-persistencia-de-dados/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/05-persistencia-de-dados/REVISAO.md)
+
+## Capítulo 6 — Solução de problemas de contêineres
+
+- [ ] [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) · [ ] `troubleshooting-logging`
+- [ ] [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) · [ ] `troubleshooting-debugging`
+- [ ] Lab `troubleshooting-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/06-solucao-de-problemas/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/06-solucao-de-problemas/REVISAO.md)
+
+## Capítulos 7 a 9
 
 ⏳ Itens serão acrescentados quando os PDFs chegarem.
 

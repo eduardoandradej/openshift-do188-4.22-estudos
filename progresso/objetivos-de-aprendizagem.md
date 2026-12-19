@@ -28,6 +28,10 @@
 | 4 | Criar um Containerfile com comandos básicos | p. 97 | [ ] |
 | 4 | Criar um Containerfile com práticas recomendadas | p. 107 | [ ] |
 | 4 | Executar contêineres sem raiz | p. 121 | [ ] |
+| 5 | Descrever como montar volumes e seus casos de uso comuns | p. 141 | [ ] |
+| 5 | Compilar bancos de dados conteinerizados | p. 150 | [ ] |
+| 6 | Ler logs e resolver problemas comuns de contêineres | p. 170 | [ ] |
+| 6 | Configurar um depurador remoto durante o desenvolvimento | p. 180 | [ ] |
 
 ## 2. Áreas prováveis do EX188 × capítulos (🔎 a confirmar)
 
@@ -37,8 +41,8 @@
 | Gerenciar imagens (pull, inspect, registros) | 3 | [3.1](../capitulos/03-imagens-de-conteiner/3.1-registros-de-imagens.md) |
 | Executar e gerenciar contêineres (portas, ambiente, ciclo de vida) | 2 | [2.1](../capitulos/02-nocoes-basicas-do-podman/2.1-criacao-de-conteineres.md), [2.9](../capitulos/02-nocoes-basicas-do-podman/2.9-ciclo-de-vida-de-conteineres.md) |
 | Redes de contêineres | 2 | [2.3](../capitulos/02-nocoes-basicas-do-podman/2.3-redes-de-conteineres.md), [2.5](../capitulos/02-nocoes-basicas-do-podman/2.5-acesso-a-servicos-de-rede.md) |
-| Armazenamento persistente | 5 | ⏳ |
-| Diagnóstico de contêineres | 6 | ⏳ |
+| Armazenamento persistente | 5 | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md), [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) |
+| Diagnóstico de contêineres | 6 | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md), [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
 | Aplicações de vários contêineres | 7 | ⏳ |
 | Implantar no OpenShift/Kubernetes | 8 | ⏳ |
 
