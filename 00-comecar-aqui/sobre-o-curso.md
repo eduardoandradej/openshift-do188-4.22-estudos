@@ -43,7 +43,7 @@ Desenvolvedores e engenheiros de confiabilidade de sites (SRE) que estão começ
 | 6 | Solução de problemas de contêineres | [✅](../capitulos/06-solucao-de-problemas/README.md) |
 | 7 | Aplicativos de vários contêineres com Compose | [✅](../capitulos/07-aplicativos-com-compose/README.md) |
 | 8 | Orquestração de contêineres com OpenShift e Kubernetes | [✅](../capitulos/08-orquestracao-openshift-kubernetes/README.md) |
-| 9 | Revisão abrangente | ⏳ aguardando PDF |
+| 9 | Revisão abrangente | [✅](../capitulos/09-revisao-abrangente/README.md) |
 
 ## Convenções da apostila (PDF p. 6)
 

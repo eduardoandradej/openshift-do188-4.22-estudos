@@ -9,11 +9,11 @@
 | 2 | Capítulo 2 — Noções básicas do Podman | 5–6 h + labs |
 | 3 | Capítulo 3 — Imagens de contêiner | 3–4 h + labs |
 | 4 | Capítulo 4 — Imagens personalizadas | 5–6 h + labs |
-| 5 | Capítulo 5 — Persistência de dados | a definir com o PDF |
-| 6 | Capítulo 6 — Solução de problemas | a definir com o PDF |
-| 7 | Capítulo 7 — Compose | a definir com o PDF |
-| 8 | Capítulo 8 — OpenShift e Kubernetes | a definir com o PDF |
-| 9 | Capítulo 9 — Revisão abrangente | a definir com o PDF |
+| 5 | Capítulo 5 — Persistência de dados | 3–4 h + labs |
+| 6 | Capítulo 6 — Solução de problemas | 3–4 h + labs |
+| 7 | Capítulo 7 — Compose | 2–3 h + labs |
+| 8 | Capítulo 8 — OpenShift e Kubernetes | 3–4 h + labs |
+| 9 | Capítulo 9 — Revisão abrangente | 2–3 h (simulados + lab de 20 min) |
 
 \* Estimativa pessoal para planejamento, não um dado oficial.
 

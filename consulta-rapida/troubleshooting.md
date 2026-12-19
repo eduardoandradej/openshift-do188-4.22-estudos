@@ -34,6 +34,8 @@
 | Service com `Endpoints: <none>` | `selector` não bate com os pods | `oc describe svc S`; `oc get pod --show-labels` | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
 | Service com Endpoints, mas conexão recusada | `targetPort` diferente da porta do contêiner | `oc describe svc S` (TargetPort) | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
 | Pod em `CrashLoopBackOff` | App falha ao iniciar (ex.: dependência ainda ausente) | `oc logs POD`; depois `oc delete pod -l app=X` | [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
+| nginx (proxy) sai com *host not found in upstream* | Destino do `proxy_pass` ainda não existe ou está em outra rede | `podman logs UI`; crie a API e reinicie a interface | [9.1](../capitulos/09-revisao-abrangente/9.1-revisao-abrangente.md) |
+| `RUN` do estágio de build falha com "permission denied" | Imagem de build roda sem raiz | `podman image inspect I --format '{{.Config.User}}'` → `USER root` ou `COPY --chown` | [9.1](../capitulos/09-revisao-abrangente/9.1-revisao-abrangente.md) |
 | `lab start` falha na API / `oc login` dá `error: EOF` | Cluster ainda iniciando | Aguardar até ~20 min e repetir | [Ambiente](../00-comecar-aqui/ambiente-oficial-red-hat.md) |
 
 ## Ordem de diagnóstico de conectividade

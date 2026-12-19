@@ -26,6 +26,8 @@ dos alertas do próprio livro.
 | 18 | Mudança no `compose.yaml` "não pega" | Contêineres em execução não releem o arquivo; recrie com `down`/`up` | [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) |
 | 19 | Deployment recusado com `selector does not match template labels` | `matchLabels` diferente dos rótulos do template | [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
 | 20 | Service sem Endpoints ou com conexão recusada | `selector` errado (sem Endpoints) ou `targetPort` errado (recusada) | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
+| 21 | Proxy nginx sai com *host not found in upstream* | Interface criada antes da API (ou fora da rede dela); o nginx resolve o destino ao iniciar | [9.1](../capitulos/09-revisao-abrangente/9.1-revisao-abrangente.md) |
+| 22 | Build em vários estágios falha ao gravar no diretório de trabalho | A imagem de build roda sem raiz; use `USER root` no estágio ou `COPY --chown` | [9.1](../capitulos/09-revisao-abrangente/9.1-revisao-abrangente.md) |
 
 ## Minhas dificuldades
 

@@ -54,7 +54,7 @@ flowchart LR
 | [Capítulo 6](capitulos/06-solucao-de-problemas/README.md) | Solução de problemas de contêineres | 2 exercícios · lab `troubleshooting-lab` | ✅ |
 | [Capítulo 7](capitulos/07-aplicativos-com-compose/README.md) | Aplicativos de vários contêineres com Compose | 1 teste · 1 exercício · lab `compose-lab` | ✅ |
 | [Capítulo 8](capitulos/08-orquestracao-openshift-kubernetes/README.md) | Orquestração com OpenShift e Kubernetes | 2 exercícios · lab `openshift-lab` | ✅ |
-| Capítulo 9 | Revisão abrangente (PDF p. 266–278) | — | ⏳ aguardando PDF |
+| [Capítulo 9](capitulos/09-revisao-abrangente/README.md) | Revisão abrangente | lab `compreview-beeper` (20 min) · 2 simulados autorais | ✅ |
 
 Legenda: ✅ conteúdo concluído · ⏳ pendente. "Concluído" se refere ao material do
 repositório; os desafios foram verificados fora do laboratório oficial (detalhes no
@@ -91,7 +91,7 @@ repositório; os desafios foram verificados fora do laboratório oficial (detalh
 - [ ] Capítulo 6 — com `lab grade troubleshooting-lab` aprovado
 - [ ] Capítulo 7 — com `lab grade compose-lab` aprovado
 - [ ] Capítulo 8 — com `lab grade openshift-lab` aprovado
-- [ ] Capítulo 9 (quando disponível)
+- [ ] Capítulo 9 — com `lab grade compreview-beeper` aprovado em até 20 min
 
 > O checklist detalhado está em [progresso/checklist-geral.md](progresso/checklist-geral.md).
 

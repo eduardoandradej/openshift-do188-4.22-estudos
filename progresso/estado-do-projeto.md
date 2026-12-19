@@ -15,11 +15,11 @@
 | 6 | ✅ p. 169–198 | ✅ 6.1, 6.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 7 | ✅ p. 199–231 | ✅ 7.1, 7.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 8 | ✅ p. 232–265 | ✅ 8.1, 8.3 | ✅ | ✅ | ✅ | Parcial, sem cluster (só geradores do `kubectl` e `podman kube play`) |
-| 9 | ⏳ (p. 266–278) | | | | | |
+| 9 | ✅ p. 266–278 | ✅ 9.1 (cobre 9.1 e 9.2) | ✅ | ✅ | ✅ (simulados A e B) | Fora do lab oficial |
 
 ## Ambiente de verificação dos desafios
 
-Os desafios dos capítulos 1 a 7 (e parte do 8) foram executados **fora** do laboratório oficial:
+Os desafios dos capítulos 1 a 7 e 9 (e parte do 8), e os simulados do capítulo 9, foram executados **fora** do laboratório oficial:
 container de desenvolvimento, usuário root, Ubuntu 24.04, **Podman 4.9.3** e Skopeo,
 com imagens públicas no lugar das do curso (`docker.io/redhat/ubi9-minimal`,
 `docker.io/library/busybox`; nos capítulos 5 e 6, `docker.io/library/postgres:16-alpine`, `python:3.12-alpine` e `node:22-alpine`; no capítulo 7, podman-compose 1.6.0; no capítulo 8, `kubectl` 1.38 apenas para gerar YAML, porque um cluster `kind` local não inicializou). **Nada** foi executado no laboratório oficial
@@ -45,14 +45,15 @@ de usuários sem raiz e as imagens de `registry.lab.example.com:8443`.
 | `troubleshooting-logging`, `troubleshooting-debugging` (VSCodium e Node.js); lab `troubleshooting-lab` com `lab grade` e avaliação contínua | PDF p. 174–197 |
 | Teste 7.2; `compose-environments`; lab `compose-lab` com `lab grade` e avaliação contínua (não alterar o campo `name` do arquivo) | PDF p. 207–230 |
 | O curso usa Podman 5.8.2; `podman compose` exige um provedor externo como `podman-compose` | PDF p. 211 |
+| Lab de revisão `compreview-beeper` com `lab grade` e avaliação contínua, 20 min de referência; imagens `ubi9/nodejs-22:1`, `ubi8/nginx-118:1`, `ubi8/openjdk-17:1.12` e `openjdk-17-runtime:1.12` | PDF p. 271–278 |
 | `openshift-applications`, `openshift-multipod`; lab `openshift-lab` com `lab grade` e avaliação contínua; API `https://api.lab.example.com:6443`, rotas em `apps.lab.example.com` | PDF p. 243–264 |
 
 ## Próximos passos
 
-1. Receber o PDF do Capítulo 9 e desenvolvê-lo neste mesmo padrão.
-2. Ao executar os laboratórios oficiais, registrar no [diário](diario-de-laboratorios.md)
+1. Conteúdo dos capítulos 1 a 9 concluído. Daqui em diante, o trabalho é de
+   **validação**: ao executar os laboratórios oficiais, registrar no [diário](diario-de-laboratorios.md)
    e atualizar a coluna "Desafio verificado".
-3. Confirmar as áreas do EX188 na página oficial (ver [objetivos](objetivos-de-aprendizagem.md)).
+2. Confirmar as áreas do EX188 na página oficial (ver [objetivos](objetivos-de-aprendizagem.md)).
 
 ---
 [Índice geral](../README.md)

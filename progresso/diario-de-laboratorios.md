@@ -59,6 +59,10 @@ tokens nem saídas que contenham credenciais.
 | 8.4 | Exercício `openshift-multipod` | | | |
 | 8.5 | Lab `openshift-lab` (grade + avaliação contínua) | | | |
 | — | Desafio cap. 8 | | | |
+| — | Simulado A (cap. 9) | | | |
+| — | Simulado B (cap. 9) | | | |
+| 9.3 | Lab `compreview-beeper` (grade + avaliação contínua, 20 min) | | | |
+| — | Desafio cap. 9 | | | |
 
 ## Entradas
 

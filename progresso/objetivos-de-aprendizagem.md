@@ -37,6 +37,22 @@
 | 8 | Implantar um aplicativo no OpenShift | p. 233 | [ ] |
 | 8 | Implantar um aplicativo de vários pods no OpenShift e torná-lo disponível externamente | p. 247 | [ ] |
 
+### Competências do laboratório de revisão (✅ PDF p. 271)
+
+O laboratório 9.3 é apresentado como validação para o EX188 e cobra, em linguagem própria:
+
+| Competência | Capítulos | Pratiquei? |
+|-------------|-----------|------------|
+| Executar um contêiner a partir de uma imagem pública | 2, 3 | [ ] |
+| Gerenciar o ciclo de vida de um contêiner | 2 | [ ] |
+| Construir imagens eficientes (vários estágios) | 4 | [ ] |
+| Criar e publicar imagens | 3, 4 | [ ] |
+| Comunicação entre contêineres e redes do Podman | 2 | [ ] |
+| Solucionar problemas de contêineres | 6 | [ ] |
+| Usar armazenamento de contêiner | 5 | [ ] |
+
+Treino: [simulados do capítulo 9](../capitulos/09-revisao-abrangente/REVISAO.md).
+
 ## 2. Áreas prováveis do EX188 × capítulos (🔎 a confirmar)
 
 | Área (🔎) | Capítulos do DO188 | Material |

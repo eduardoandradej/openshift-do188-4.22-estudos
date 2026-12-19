@@ -62,7 +62,7 @@ mindmap
 
 ## Próximo passo
 
-Capítulo 9 — Revisão abrangente: ⏳ aguardando o PDF.
+[Capítulo 9 — Revisão abrangente](../09-revisao-abrangente/README.md)
 
 ---
-[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Índice geral →](../../README.md)
+[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Próximo: Capítulo 9 →](../09-revisao-abrangente/README.md)

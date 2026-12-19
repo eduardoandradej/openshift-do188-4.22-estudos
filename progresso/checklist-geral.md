@@ -67,9 +67,12 @@ Marque quando **você** concluir. Cada linha aponta para o material corresponden
 - [ ] Lab `openshift-lab` com `lab grade` aprovado
 - [ ] [Desafio](../capitulos/08-orquestracao-openshift-kubernetes/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/08-orquestracao-openshift-kubernetes/REVISAO.md)
 
-## Capítulo 9
+## Capítulo 9 — Revisão abrangente
 
-⏳ Itens serão acrescentados quando os PDFs chegarem.
+- [ ] [9.1](../capitulos/09-revisao-abrangente/9.1-revisao-abrangente.md) (seções 9.1 e 9.2)
+- [ ] [Simulado A](../capitulos/09-revisao-abrangente/REVISAO.md) em até 25 min · [ ] Simulado B em até 15 min
+- [ ] Lab `compreview-beeper` com `lab grade` aprovado (referência: 20 min)
+- [ ] [Desafio](../capitulos/09-revisao-abrangente/DESAFIO-AUTORAL.md)
 
 ---
 [Índice geral](../README.md)
