@@ -1,81 +1,101 @@
-# Estudos DO188 – Podman e OpenShift 4.22
+# OpenShift DO188 4.22 — Guia de Estudos
 
-Material complementar de estudo, de caráter não oficial, para acompanhar o curso **DO188, Red Hat OpenShift Development I: Introduction to Containers with Podman**. Não substitui o livro do aluno, as videoaulas nem o laboratório oficial da Red Hat Training. Não contém textos de questões, soluções oficiais nem credenciais do laboratório.
+> Guia pessoal e autoral, **não oficial**, para estudar o curso **Red Hat OpenShift
+> Development I: Introduction to Containers with Podman (DO188)**, edição
+> **OpenShift 4.22** (RHEL 10 · Podman 5), com foco na preparação para o **EX188**.
 
-## Edição de referência
+Este repositório é **material complementar**: não substitui nem reproduz o livro do
+aluno, as videoaulas ou o laboratório da Red Hat Training. Ele explica os conceitos
+com palavras próprias, organiza os comandos com contexto e faz a ponte para os
+laboratórios, que continuam sendo executados no ambiente oficial. Não contém
+enunciados, soluções oficiais, respostas de testes nem credenciais do laboratório.
 
 | Item | Valor |
-| --- | --- |
-| Curso | DO188, Red Hat OpenShift Container Platform 4.22 |
-| Livro do aluno | Edição 3 (identificador no rodapé: DO188-RHOCP4.22-pt-3) |
-| Base técnica | RHEL 10, Podman 5, Red Hat OpenShift 4.22 |
-| Idioma do livro usado como referência | Português |
+|------|-------|
+| Livro do aluno de referência | Edição 3 · `DO188-RHOCP4.22-pt-3` (português) |
+| Numeração de páginas citada | Rodapé do PDF ("Page N \| 278"), no formato `PDF p. NN` |
+| Repositórios irmãos | [DO180 4.22](https://github.com/eduardoandradej/openshift-do180-4.22-estudos) · [DO280 4.22](https://github.com/eduardoandradej/openshift-do280-4.22-estudos) |
 
-As páginas citadas nos capítulos são as do PDF original do livro do aluno (numeração "Page N | 278").
+---
 
-## Fluxo de estudo
+## Início rápido
 
-Cada capítulo segue a mesma sequência:
+1. Leia [Comece aqui](00-comecar-aqui/README.md): sobre o curso, ambiente oficial e comando `lab`.
+2. Para cada capítulo: lições → `PRATICA-OFICIAL.md` → atividades oficiais → `DESAFIO-AUTORAL.md` → `REVISAO.md` → `RESUMO.md`.
+3. Registre cada atividade no [diário de laboratórios](progresso/diario-de-laboratorios.md).
+4. Marque o avanço no [checklist geral](progresso/checklist-geral.md). O estado do repositório está em [estado-do-projeto.md](progresso/estado-do-projeto.md).
 
-1. **Entenda o problema e o mecanismo.** Leia a seção indicada do livro e a explicação do capítulo neste repositório.
-2. **Pratique com orientação.** Faça os exercícios orientados oficiais olhando o roteiro. Observe o que o roteiro pede para conferir no terminal.
-3. **Reproduza de memória e aplique em outra situação.** Faça o laboratório oficial com consulta reduzida. Depois resolva o desafio autoral: preveja o resultado, execute, compare e explique a saída.
-4. **Confira e avance.** Responda às perguntas de recuperação e confira os critérios de domínio. Registre o resultado em [PROGRESSO.md](PROGRESSO.md).
+## Progressão do aprendizado
 
-Use as videoaulas do curso para rever um tópico específico quando uma pergunta de recuperação ou um critério não fechar.
-
-## Acesso ao laboratório oficial
-
-- Toda a prática é feita nas máquinas e no cluster fornecidos pelo curso. A máquina de trabalho é a `workstation`, com o usuário padrão do curso. Usuários e senhas estão no livro (Introdução, "Orientação para o ambiente de sala de aula", pp. 8–9) e não são repetidos aqui.
-- Cada atividade prática tem um identificador. O ciclo é:
-
-  ```bash
-  lab start <atividade>
-  ```
-
-  ```bash
-  lab grade <atividade>
-  ```
-
-  ```bash
-  lab finish <atividade>
-  ```
-
-  `lab grade` só existe nas atividades que oferecem avaliação. Rode-o antes de `lab finish`, porque `finish` remove os recursos avaliados.
-- Desafios autorais deste repositório usam nomes próprios (prefixo `estudo-`) e são feitos depois de `lab grade`, ou fora de uma atividade em andamento, para não alterar o estado avaliado.
-- Detalhes do ambiente: [capítulo 00](capitulos/00-ambiente-de-laboratorio/README.md).
-
-## Índice na ordem do curso
-
-| Cap. | Tema | PDF de origem | Páginas | Atividades oficiais | Situação |
-| --- | --- | --- | ---: | --- | --- |
-| 00 | [Ambiente de laboratório](capitulos/00-ambiente-de-laboratorio/README.md) | `00_introducao_e_ambiente.pdf` | 1–11 | Orientação da sala de aula e execução de laboratórios, pp. 8–11 | Disponível |
-| 01 | [Introdução aos contêineres](capitulos/01-introducao-aos-conteineres/README.md) | `01_introducao_aos_conteineres.pdf` | 12–24 | Testes 1.2 (p. 17) e 1.4 (p. 22) | Disponível |
-| 02 | [Noções básicas do Podman](capitulos/02-nocoes-basicas-do-podman/README.md) | `02_nocoes_basicas_do_podman.pdf` | 25–69 | Exercícios 2.2 `basics-creating`, 2.6 `basics-exposing`, 2.8 `basics-accessing`, 2.10 `basics-lifecycle`; laboratório 2.11 `basics-podman` (com `lab grade`) | Disponível |
-| 03 | [Imagens de contêiner](capitulos/03-imagens-de-conteiner/README.md) | `03_imagens_de_conteiner.pdf` | 70–95 | Exercícios 3.2 `images-basics`, 3.4 `images-managing`; laboratório 3.5 `images-lab` (avaliação contínua e `lab grade`) | Disponível |
-| 04 | Imagens personalizadas | `04_imagens_personalizadas.pdf` | 96–139 | Exercícios 4.2, 4.4, 4.6; laboratório 4.7 | Falta o PDF |
-| 05 | Persistência de dados | `05_persistencia_de_dados.pdf` | 140–168 | Exercícios 5.2, 5.4; laboratório 5.5 | Falta o PDF |
-| 06 | Solução de problemas | `06_solucao_de_problemas.pdf` | 169–198 | Exercícios 6.2, 6.4; laboratório 6.5 | Falta o PDF |
-| 07 | Aplicativos com Compose | `07_aplicativos_com_compose.pdf` | 199–231 | Teste 7.2, exercício 7.4, laboratório 7.5 | Falta o PDF |
-| 08 | Orquestração com OpenShift e Kubernetes | `08_orquestracao_openshift_kubernetes.pdf` | 232–265 | Exercícios 8.2, 8.4; laboratório 8.5 | Falta o PDF |
-| 09 | Revisão abrangente | `09_revisao_abrangente.pdf` | 266–278 | Revisão 9.2, laboratório 9.3 | Falta o PDF |
-
-Os capítulos marcados "Falta o PDF" serão escritos quando o PDF correspondente estiver em `referencias-privadas/`. Os títulos das seções vêm do índice do livro (pp. 3–4); identificadores de `lab` e detalhes das atividades só são registrados depois de conferidos no capítulo.
-
-## Organização do repositório
-
-```text
-.
-├── README.md                  fluxo, índice e acesso ao laboratório
-├── PROGRESSO.md               registro por capítulo
-├── capitulos/NN-tema/README.md
-└── referencias-privadas/      PDFs e anotações do curso (ignorado pelo Git)
+```mermaid
+flowchart LR
+    C0[Comece aqui] --> C1[1. Contêineres<br/>e orquestração]
+    C1 --> C2[2. Noções do<br/>Podman]
+    C2 --> C3[3. Imagens]
+    C3 --> C4[4. Imagens<br/>personalizadas]
+    C4 --> C5[5. Persistência]
+    C5 --> C6[6. Solução de<br/>problemas]
+    C6 --> C7[7. Compose]
+    C7 --> C8[8. OpenShift e<br/>Kubernetes]
+    C8 --> C9[9. Revisão<br/>abrangente]
+    C9 --> EX[EX188]
 ```
 
-Guarde os PDFs do curso em `referencias-privadas/`. O `.gitignore` impede que essa pasta e qualquer `*.pdf` sejam versionados.
+## Conteúdo
 
-## Convenções
+| Módulo | Tema | Atividades oficiais | Status |
+|--------|------|---------------------|--------|
+| [00 — Comece aqui](00-comecar-aqui/README.md) | Sobre o curso, ambiente oficial, comando `lab` | — | ✅ |
+| [Capítulo 1](capitulos/01-introducao-aos-conteineres/README.md) | Introdução e visão geral dos contêineres | 2 testes | ✅ |
+| [Capítulo 2](capitulos/02-nocoes-basicas-do-podman/README.md) | Noções básicas do Podman | 4 exercícios · 1 teste · lab `basics-podman` | ✅ |
+| [Capítulo 3](capitulos/03-imagens-de-conteiner/README.md) | Imagens de contêiner | 2 exercícios · lab `images-lab` | ✅ |
+| [Capítulo 4](capitulos/04-imagens-personalizadas/README.md) | Imagens personalizadas de contêiner | 3 exercícios · lab `custom-lab` | ✅ |
+| Capítulo 5 | Como tornar dados persistentes (PDF p. 140–168) | — | ⏳ aguardando PDF |
+| Capítulo 6 | Solução de problemas de contêineres (PDF p. 169–198) | — | ⏳ aguardando PDF |
+| Capítulo 7 | Aplicativos de vários contêineres com Compose (PDF p. 199–231) | — | ⏳ aguardando PDF |
+| Capítulo 8 | Orquestração com OpenShift e Kubernetes (PDF p. 232–265) | — | ⏳ aguardando PDF |
+| Capítulo 9 | Revisão abrangente (PDF p. 266–278) | — | ⏳ aguardando PDF |
 
-- Comandos e termos técnicos aparecem na forma original (`podman run`, `pod`, `Containerfile`).
-- "Saída esperada" indica o formato do resultado, não uma cópia de execução no laboratório, salvo quando dito explicitamente.
-- Cada capítulo informa o que foi realmente executado e onde.
+Legenda: ✅ conteúdo concluído · ⏳ pendente. "Concluído" se refere ao material do
+repositório; os desafios foram verificados fora do laboratório oficial (detalhes no
+[estado do projeto](progresso/estado-do-projeto.md)).
+
+## Estrutura de cada capítulo
+
+| Arquivo | Papel |
+|---------|-------|
+| `README.md` | Índice com seções, páginas, atividades e checklist |
+| `N.M-*.md` | Uma lição por seção conceitual (Partes A–G) |
+| `PRATICA-OFICIAL.md` | Identificador `lab`, `lab grade`, competência e pontos de atenção de cada atividade — sem passos nem soluções |
+| `DESAFIO-AUTORAL.md` | Tarefa própria, feita depois do `lab finish`, com previsão, critérios, pistas e resolução recolhíveis |
+| `REVISAO.md` | Questões autorais com respostas comentadas |
+| `RESUMO.md` | Síntese, mapa mental e tabela de comandos |
+
+## Consulta rápida
+
+| Arquivo | Para que serve |
+|---------|----------------|
+| [comandos-podman.md](consulta-rapida/comandos-podman.md) | Comandos `podman` e `skopeo` agrupados por tarefa |
+| [containerfile.md](consulta-rapida/containerfile.md) | Instruções, `ENTRYPOINT` × `CMD`, `ARG` × `ENV`, modelos comentados |
+| [troubleshooting.md](consulta-rapida/troubleshooting.md) | Sintoma → causa provável → como verificar |
+| [glossario.md](consulta-rapida/glossario.md) | Termos em ordem alfabética |
+
+## Checklist de conclusão
+
+- [ ] Comece aqui
+- [ ] Capítulo 1 — lições, testes, desafio, revisão
+- [ ] Capítulo 2 — com `lab grade basics-podman` aprovado
+- [ ] Capítulo 3 — com `lab grade images-lab` aprovado
+- [ ] Capítulo 4 — com `lab grade custom-lab` aprovado
+- [ ] Capítulos 5 a 9 (quando disponíveis)
+
+> O checklist detalhado está em [progresso/checklist-geral.md](progresso/checklist-geral.md).
+
+## Regras do repositório
+
+As regras permanentes estão em [CLAUDE.md](CLAUDE.md). Em resumo: português do
+Brasil; nenhuma transcrição, enunciado, passo ou solução oficial; nenhum PDF,
+credencial ou dado da cópia do livro; páginas e identificadores `lab` só depois de
+verificados; execução registrada com local e versão.
+
+Modelos para novos capítulos: [modelos/](modelos/).

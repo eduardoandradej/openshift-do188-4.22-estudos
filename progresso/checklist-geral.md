@@ -1,0 +1,47 @@
+# Checklist geral
+
+Marque quando **você** concluir. Cada linha aponta para o material correspondente.
+
+## Comece aqui
+
+- [ ] [Sobre o curso](../00-comecar-aqui/sobre-o-curso.md)
+- [ ] [Ambiente oficial](../00-comecar-aqui/ambiente-oficial-red-hat.md)
+- [ ] [Preparação para os laboratórios](../00-comecar-aqui/preparacao-para-os-laboratorios.md) — reconhecimento da `workstation` feito
+
+## Capítulo 1 — Introdução aos contêineres
+
+- [ ] [1.1](../capitulos/01-introducao-aos-conteineres/1.1-introducao-aos-conteineres.md) · [ ] Teste 1.2
+- [ ] [1.3](../capitulos/01-introducao-aos-conteineres/1.3-introducao-ao-kubernetes-e-openshift.md) · [ ] Teste 1.4
+- [ ] [Desafio](../capitulos/01-introducao-aos-conteineres/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/01-introducao-aos-conteineres/REVISAO.md)
+
+## Capítulo 2 — Noções básicas do Podman
+
+- [ ] [2.1](../capitulos/02-nocoes-basicas-do-podman/2.1-criacao-de-conteineres.md) · [ ] `basics-creating`
+- [ ] [2.3](../capitulos/02-nocoes-basicas-do-podman/2.3-redes-de-conteineres.md) · [ ] Teste 2.4
+- [ ] [2.5](../capitulos/02-nocoes-basicas-do-podman/2.5-acesso-a-servicos-de-rede.md) · [ ] `basics-exposing`
+- [ ] [2.7](../capitulos/02-nocoes-basicas-do-podman/2.7-acesso-aos-conteineres.md) · [ ] `basics-accessing`
+- [ ] [2.9](../capitulos/02-nocoes-basicas-do-podman/2.9-ciclo-de-vida-de-conteineres.md) · [ ] `basics-lifecycle`
+- [ ] Lab `basics-podman` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/02-nocoes-basicas-do-podman/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/02-nocoes-basicas-do-podman/REVISAO.md)
+
+## Capítulo 3 — Imagens de contêiner
+
+- [ ] [3.1](../capitulos/03-imagens-de-conteiner/3.1-registros-de-imagens.md) · [ ] `images-basics`
+- [ ] [3.3](../capitulos/03-imagens-de-conteiner/3.3-gerenciamento-de-imagens.md) · [ ] `images-managing`
+- [ ] Lab `images-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/03-imagens-de-conteiner/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/03-imagens-de-conteiner/REVISAO.md)
+
+## Capítulo 4 — Imagens personalizadas
+
+- [ ] [4.1](../capitulos/04-imagens-personalizadas/4.1-containerfiles-basicos.md) · [ ] `custom-containerfiles`
+- [ ] [4.3](../capitulos/04-imagens-personalizadas/4.3-instrucoes-avancadas.md) · [ ] `custom-advanced`
+- [ ] [4.5](../capitulos/04-imagens-personalizadas/4.5-podman-sem-raiz.md) · [ ] `custom-rootless` (subuid/subgid restaurados)
+- [ ] Lab `custom-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/04-imagens-personalizadas/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/04-imagens-personalizadas/REVISAO.md)
+
+## Capítulos 5 a 9
+
+⏳ Itens serão acrescentados quando os PDFs chegarem.
+
+---
+[Índice geral](../README.md)

@@ -1,0 +1,105 @@
+# Comandos Podman e Skopeo por tarefa
+
+Referência rápida dos capítulos 1 a 4. Cada linha aponta para a lição que explica.
+`C` = contêiner, `I` = imagem, `R` = rede.
+
+## Contêineres — criar e listar ([2.1](../capitulos/02-nocoes-basicas-do-podman/2.1-criacao-de-conteineres.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Criar e iniciar em segundo plano | `podman run -d --name C I` |
+| Rodar e remover ao terminar | `podman run --rm I comando` |
+| Variável de ambiente | `podman run -e VAR=valor ...` |
+| Listar em execução / todos | `podman ps` / `podman ps -a` |
+| Campos escolhidos | `podman ps -a --format '{{.Names}} {{.Status}} {{.Ports}}'` |
+| Versão | `podman version` |
+
+## Redes e portas ([2.3](../capitulos/02-nocoes-basicas-do-podman/2.3-redes-de-conteineres.md) · [2.5](../capitulos/02-nocoes-basicas-do-podman/2.5-acesso-a-servicos-de-rede.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Criar rede (com DNS) | `podman network create R` |
+| Rede isolada | `podman network create -o isolate=true R` |
+| DNS habilitado? | `podman network inspect R --format '{{.DNSEnabled}}'` |
+| Contêiner em rede(s) | `podman run --net R1,R2 ...` |
+| Ligar / desligar rede | `podman network connect R C` / `disconnect R C` |
+| Remover redes | `podman network rm R` / `podman network prune` |
+| Publicar porta | `podman run -p [IP:]HOST:CONT ...` |
+| Mapeamentos | `podman port C` / `podman port --all` |
+| IP numa rede | `podman inspect C -f '{{(index .NetworkSettings.Networks "R").IPAddress}}'` |
+| Todas as redes e IPs | `podman inspect C -f '{{range $n,$r := .NetworkSettings.Networks}}{{$n}}={{$r.IPAddress}} {{end}}'` |
+| Testar por IPv4 | `curl -4 http://localhost:PORTA` |
+
+## Acesso ao contêiner ([2.7](../capitulos/02-nocoes-basicas-do-podman/2.7-acesso-aos-conteineres.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Comando no contêiner | `podman exec C comando` |
+| Shell | `podman exec -it C /bin/bash` |
+| Último contêiner criado | `podman exec -l ...` |
+| Copiar do / para | `podman cp C:/caminho .` / `podman cp arq C:/caminho` |
+| Alterações em relação à imagem | `podman diff C` |
+
+## Ciclo de vida ([2.9](../capitulos/02-nocoes-basicas-do-podman/2.9-ciclo-de-vida-de-conteineres.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Estado | `podman inspect C --format '{{.State.Status}}'` |
+| PID no host | `podman inspect C --format '{{.State.Pid}}'` |
+| Parar (cortesia N s) | `podman stop --time N C` · todos: `podman stop --all` |
+| Forçar | `podman kill C` |
+| Pausar / retomar | `podman pause C` / `podman unpause C` |
+| Reiniciar / iniciar | `podman restart C` / `podman start C` |
+| Remover | `podman rm C` · `rm -f C` · `rm --all` · `rm --force --all` |
+| Quadlet de usuário | `~/.config/containers/systemd/N.container` → `systemctl --user daemon-reload` → `systemctl --user start N.service` |
+| Manter serviços após logout | `loginctl enable-linger` |
+
+## Registros ([3.1](../capitulos/03-imagens-de-conteiner/3.1-registros-de-imagens.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Login / quem está logado / sair | `podman login REG` · `podman login --get-login REG` · `podman logout --all` |
+| Metadados remotos | `skopeo inspect docker://REG/ORG/REPO:TAG` |
+| Digest remoto | `skopeo inspect --format '{{.Digest}}' docker://...` |
+| Copiar entre registros | `skopeo copy docker://A docker://B` |
+| Copiar para diretório | `skopeo copy docker://A dir:/caminho` |
+| Buscar | `podman search TERMO` · `podman search REG/ORG/` |
+
+## Imagens ([3.3](../capitulos/03-imagens-de-conteiner/3.3-gerenciamento-de-imagens.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Baixar / listar | `podman pull I` · `podman images` (`--filter reference=X`) |
+| Compilar | `podman build -t REF [-f ARQ] CONTEXTO` |
+| Nova tag | `podman image tag SRC DST` |
+| Enviar | `podman push REG/ORG/REPO:TAG` |
+| Inspecionar | `podman image inspect I --format '{{.Config.Cmd}} {{.Config.Entrypoint}} {{.Config.User}} {{.Config.Env}}'` |
+| Remover | `podman rmi I` · `-f` |
+| Limpar | `podman image prune` · `-a` · `-af` |
+| Quem usa a imagem | `podman ps -a --filter ancestor=ID` |
+| Backup de imagem | `podman save -o f.tar I` → `podman load -i f.tar` |
+| Backup de contêiner | `podman export -o f.tar C` → `podman import f.tar REF` |
+
+## Build avançada ([4.1](../capitulos/04-imagens-personalizadas/4.1-containerfiles-basicos.md) · [4.3](../capitulos/04-imagens-personalizadas/4.3-instrucoes-avancadas.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Argumento de build | `podman build --build-arg N=v ...` |
+| Juntar camadas | `podman build --squash` · `--squash-all` |
+| Ver camadas | `podman image tree I` |
+| Trocar executável | `podman run --entrypoint X I` |
+| Segredos | `printf '...' \| podman secret create N -` · `podman secret ls` · `podman secret rm N` |
+| Segredo como arquivo / variável | `--secret N` (→ `/run/secrets/N`) · `--secret N,type=env,target=VAR` |
+| Volumes | `podman volume ls --format '{{.Name}}\t{{.Mountpoint}}'` · `podman volume prune` |
+
+## Sem raiz ([4.5](../capitulos/04-imagens-personalizadas/4.5-podman-sem-raiz.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Ver intervalos | `grep "^$(whoami):" /etc/subuid /etc/subgid` |
+| Mapeamento | `podman top C huser user` · `podman exec C cat /proc/self/uid_map` |
+| Criar intervalos | `sudo usermod --add-subuids A-B --add-subgids A-B USUARIO` |
+| Aplicar | `podman system migrate` |
+
+---
+[Índice geral](../README.md)

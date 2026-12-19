@@ -1,0 +1,51 @@
+# Objetivos de aprendizagem e relação com o EX188
+
+## Como ler este arquivo
+
+| Marca | Significado |
+|-------|-------------|
+| ✅ **Confirmado** | Verificado no PDF do curso |
+| 🔎 **A confirmar** | 📘 Baseado no conhecimento público sobre o EX188; **conferir** na página oficial do exame antes de usar como referência |
+| ➕ **Complementar** | Ajuda na prática, mas não é objetivo declarado |
+
+> Não há aqui perguntas reais de exame nem promessa de correspondência com questões
+> específicas. A página oficial do exame não foi consultada nesta sessão (rede
+> restrita); por isso as áreas do EX188 estão marcadas como 🔎.
+
+## 1. Objetivos dos capítulos (✅ confirmados)
+
+| Cap. | Objetivo (linguagem própria) | PDF | Estudado? |
+|------|------------------------------|-----|-----------|
+| 1 | Descrever contêineres e como diferem de VMs | p. 12–13 | [ ] |
+| 1 | Descrever orquestração e os recursos do OpenShift | p. 12, 19 | [ ] |
+| 2 | Executar um serviço conteinerizado com o Podman | p. 26 | [ ] |
+| 2 | Descrever como os contêineres se comunicam entre si | p. 34 | [ ] |
+| 2 | Expor portas para acessar serviços | p. 40 | [ ] |
+| 2 | Explorar contêineres em execução | p. 46 | [ ] |
+| 2 | Listar, parar e excluir contêineres | p. 54 | [ ] |
+| 3 | Navegar em registros de contêiner | p. 71 | [ ] |
+| 3 | Fazer pull e gerenciar imagens de contêiner | p. 80 | [ ] |
+| 4 | Criar um Containerfile com comandos básicos | p. 97 | [ ] |
+| 4 | Criar um Containerfile com práticas recomendadas | p. 107 | [ ] |
+| 4 | Executar contêineres sem raiz | p. 121 | [ ] |
+
+## 2. Áreas prováveis do EX188 × capítulos (🔎 a confirmar)
+
+| Área (🔎) | Capítulos do DO188 | Material |
+|-----------|--------------------|----------|
+| Implementar imagens com Podman (Containerfile, build, tag, push) | 3, 4 | [3.3](../capitulos/03-imagens-de-conteiner/3.3-gerenciamento-de-imagens.md), [4.1](../capitulos/04-imagens-personalizadas/4.1-containerfiles-basicos.md), [4.3](../capitulos/04-imagens-personalizadas/4.3-instrucoes-avancadas.md) |
+| Gerenciar imagens (pull, inspect, registros) | 3 | [3.1](../capitulos/03-imagens-de-conteiner/3.1-registros-de-imagens.md) |
+| Executar e gerenciar contêineres (portas, ambiente, ciclo de vida) | 2 | [2.1](../capitulos/02-nocoes-basicas-do-podman/2.1-criacao-de-conteineres.md), [2.9](../capitulos/02-nocoes-basicas-do-podman/2.9-ciclo-de-vida-de-conteineres.md) |
+| Redes de contêineres | 2 | [2.3](../capitulos/02-nocoes-basicas-do-podman/2.3-redes-de-conteineres.md), [2.5](../capitulos/02-nocoes-basicas-do-podman/2.5-acesso-a-servicos-de-rede.md) |
+| Armazenamento persistente | 5 | ⏳ |
+| Diagnóstico de contêineres | 6 | ⏳ |
+| Aplicações de vários contêineres | 7 | ⏳ |
+| Implantar no OpenShift/Kubernetes | 8 | ⏳ |
+
+## 3. Complementares (➕)
+
+- ➕ Quadlets e `loginctl enable-linger` ([2.9](../capitulos/02-nocoes-basicas-do-podman/2.9-ciclo-de-vida-de-conteineres.md)).
+- ➕ Skopeo para inspeção e cópia remotas ([3.1](../capitulos/03-imagens-de-conteiner/3.1-registros-de-imagens.md)).
+
+---
+[Índice geral](../README.md)

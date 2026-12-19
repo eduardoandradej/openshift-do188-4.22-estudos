@@ -1,9 +1,56 @@
-# Material do curso: manter apenas localmente
+# ---------------------------------------------------------------
+# Material oficial e restrito — NUNCA versionar
+# ---------------------------------------------------------------
 referencias-privadas/
 *.pdf
 *.PDF
+*.epub
+DO188*
+EX188*
+*-extraido.txt
+*.extracted.txt
+extracao/
+extracted/
+material-oficial/
+material-local/
+pdfs/
 
-# Arquivos locais de editor e sistema
+# ---------------------------------------------------------------
+# Credenciais, segredos e acesso a registros e clusters
+# ---------------------------------------------------------------
+.env
+.env.*
+*.env
+auth.json
+kubeconfig
+kubeconfig*
+.kube/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*token*
+*secret*.yaml
+*secret*.yml
+pull-secret*
+
+# ---------------------------------------------------------------
+# Artefatos locais de prática
+# ---------------------------------------------------------------
+*.tar
+estudo-*/
+
+# ---------------------------------------------------------------
+# Sistema / editores
+# ---------------------------------------------------------------
 .DS_Store
+Thumbs.db
 *.swp
 *~
+.vscode/
+.idea/
+*.log
+tmp/
