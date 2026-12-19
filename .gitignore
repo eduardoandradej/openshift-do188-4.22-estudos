@@ -1,0 +1,9 @@
+# Material do curso: manter apenas localmente
+referencias-privadas/
+*.pdf
+*.PDF
+
+# Arquivos locais de editor e sistema
+.DS_Store
+*.swp
+*~
