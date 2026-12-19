@@ -53,7 +53,21 @@ Marque quando **você** concluir. Cada linha aponta para o material corresponden
 - [ ] Lab `troubleshooting-lab` com `lab grade` aprovado
 - [ ] [Desafio](../capitulos/06-solucao-de-problemas/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/06-solucao-de-problemas/REVISAO.md)
 
-## Capítulos 7 a 9
+## Capítulo 7 — Aplicativos de vários contêineres com Compose
+
+- [ ] [7.1](../capitulos/07-aplicativos-com-compose/7.1-visao-geral-do-compose.md) · [ ] Teste 7.2
+- [ ] [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) · [ ] `compose-environments`
+- [ ] Lab `compose-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/07-aplicativos-com-compose/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/07-aplicativos-com-compose/REVISAO.md)
+
+## Capítulo 8 — Orquestração com OpenShift e Kubernetes
+
+- [ ] [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) · [ ] `openshift-applications`
+- [ ] [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) · [ ] `openshift-multipod`
+- [ ] Lab `openshift-lab` com `lab grade` aprovado
+- [ ] [Desafio](../capitulos/08-orquestracao-openshift-kubernetes/DESAFIO-AUTORAL.md) · [ ] [Revisão](../capitulos/08-orquestracao-openshift-kubernetes/REVISAO.md)
+
+## Capítulo 9
 
 ⏳ Itens serão acrescentados quando os PDFs chegarem.
 

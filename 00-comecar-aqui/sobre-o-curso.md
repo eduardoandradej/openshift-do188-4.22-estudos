@@ -41,8 +41,8 @@ Desenvolvedores e engenheiros de confiabilidade de sites (SRE) que estão começ
 | 4 | Imagens personalizadas de contêiner | [✅](../capitulos/04-imagens-personalizadas/README.md) |
 | 5 | Como tornar dados persistentes | [✅](../capitulos/05-persistencia-de-dados/README.md) |
 | 6 | Solução de problemas de contêineres | [✅](../capitulos/06-solucao-de-problemas/README.md) |
-| 7 | Aplicativos de vários contêineres com Compose | ⏳ aguardando PDF |
-| 8 | Orquestração de contêineres com OpenShift e Kubernetes | ⏳ aguardando PDF |
+| 7 | Aplicativos de vários contêineres com Compose | [✅](../capitulos/07-aplicativos-com-compose/README.md) |
+| 8 | Orquestração de contêineres com OpenShift e Kubernetes | [✅](../capitulos/08-orquestracao-openshift-kubernetes/README.md) |
 | 9 | Revisão abrangente | ⏳ aguardando PDF |
 
 ## Convenções da apostila (PDF p. 6)

@@ -57,7 +57,7 @@ mindmap
 
 ## Próximo passo
 
-Capítulo 7 — ⏳ aguardando o PDF.
+[Capítulo 7 — Aplicativos de vários contêineres com Compose](../07-aplicativos-com-compose/README.md)
 
 ---
-[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Índice geral →](../../README.md)
+[← Revisão](REVISAO.md) | [Índice do capítulo](README.md) | [Próximo: Capítulo 7 →](../07-aplicativos-com-compose/README.md)

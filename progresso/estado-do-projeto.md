@@ -13,16 +13,16 @@
 | 4 | ✅ p. 96–139 | ✅ 4.1, 4.3, 4.5 | ✅ | ✅ | ✅ | Fora do lab oficial (exceto item i) |
 | 5 | ✅ p. 140–168 | ✅ 5.1, 5.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
 | 6 | ✅ p. 169–198 | ✅ 6.1, 6.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
-| 7 | ⏳ (p. 199–231) | | | | | |
-| 8 | ⏳ (p. 232–265) | | | | | |
+| 7 | ✅ p. 199–231 | ✅ 7.1, 7.3 | ✅ | ✅ | ✅ | Fora do lab oficial |
+| 8 | ✅ p. 232–265 | ✅ 8.1, 8.3 | ✅ | ✅ | ✅ | Parcial, sem cluster (só geradores do `kubectl` e `podman kube play`) |
 | 9 | ⏳ (p. 266–278) | | | | | |
 
 ## Ambiente de verificação dos desafios
 
-Os desafios dos capítulos 1 a 6 foram executados **fora** do laboratório oficial:
+Os desafios dos capítulos 1 a 7 (e parte do 8) foram executados **fora** do laboratório oficial:
 container de desenvolvimento, usuário root, Ubuntu 24.04, **Podman 4.9.3** e Skopeo,
 com imagens públicas no lugar das do curso (`docker.io/redhat/ubi9-minimal`,
-`docker.io/library/busybox`; nos capítulos 5 e 6, `docker.io/library/postgres:16-alpine`, `python:3.12-alpine` e `node:22-alpine`). **Nada** foi executado no laboratório oficial
+`docker.io/library/busybox`; nos capítulos 5 e 6, `docker.io/library/postgres:16-alpine`, `python:3.12-alpine` e `node:22-alpine`; no capítulo 7, podman-compose 1.6.0; no capítulo 8, `kubectl` 1.38 apenas para gerar YAML, porque um cluster `kind` local não inicializou). **Nada** foi executado no laboratório oficial
 (RHEL 10, Podman 5, sem raiz). Diferenças esperadas lá: modo de rede `pasta`, mapeamento
 de usuários sem raiz e as imagens de `registry.lab.example.com:8443`.
 
@@ -43,10 +43,13 @@ de usuários sem raiz e as imagens de `registry.lab.example.com:8443`.
 | `persisting-mounting`, `persisting-databases`; lab `persisting-lab` com `lab grade` | PDF p. 147–167 |
 | Imagens de banco do cap. 5: `rhel9/postgresql-13:1`, `rhel9/postgresql-15:latest` | Exercícios do cap. 5 |
 | `troubleshooting-logging`, `troubleshooting-debugging` (VSCodium e Node.js); lab `troubleshooting-lab` com `lab grade` e avaliação contínua | PDF p. 174–197 |
+| Teste 7.2; `compose-environments`; lab `compose-lab` com `lab grade` e avaliação contínua (não alterar o campo `name` do arquivo) | PDF p. 207–230 |
+| O curso usa Podman 5.8.2; `podman compose` exige um provedor externo como `podman-compose` | PDF p. 211 |
+| `openshift-applications`, `openshift-multipod`; lab `openshift-lab` com `lab grade` e avaliação contínua; API `https://api.lab.example.com:6443`, rotas em `apps.lab.example.com` | PDF p. 243–264 |
 
 ## Próximos passos
 
-1. Receber o PDF do Capítulo 7 e desenvolvê-lo neste mesmo padrão.
+1. Receber o PDF do Capítulo 9 e desenvolvê-lo neste mesmo padrão.
 2. Ao executar os laboratórios oficiais, registrar no [diário](diario-de-laboratorios.md)
    e atualizar a coluna "Desafio verificado".
 3. Confirmar as áreas do EX188 na página oficial (ver [objetivos](objetivos-de-aprendizagem.md)).

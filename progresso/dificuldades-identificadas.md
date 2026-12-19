@@ -22,6 +22,10 @@ dos alertas do próprio livro.
 | 14 | `-p` correto e mesmo assim sem resposta | Aplicativo escutando em `127.0.0.1` dentro do contêiner, ou porta do mapeamento diferente da do aplicativo | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
 | 15 | `podman logs` vazio | O contêiner nunca executou (ver `.State.Error` e eventos) ou a saída está em buffer (Python sem `-u`) | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
 | 16 | Depurador não conecta | `--inspect` sem endereço escuta só em `127.0.0.1` | [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
+| 17 | Serviços do Compose não se enxergam | Não compartilham nenhuma rede declarada | [7.1](../capitulos/07-aplicativos-com-compose/7.1-visao-geral-do-compose.md) |
+| 18 | Mudança no `compose.yaml` "não pega" | Contêineres em execução não releem o arquivo; recrie com `down`/`up` | [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) |
+| 19 | Deployment recusado com `selector does not match template labels` | `matchLabels` diferente dos rótulos do template | [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
+| 20 | Service sem Endpoints ou com conexão recusada | `selector` errado (sem Endpoints) ou `targetPort` errado (recusada) | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
 
 ## Minhas dificuldades
 

@@ -32,6 +32,10 @@
 | 5 | Compilar bancos de dados conteinerizados | p. 150 | [ ] |
 | 6 | Ler logs e resolver problemas comuns de contêineres | p. 170 | [ ] |
 | 6 | Configurar um depurador remoto durante o desenvolvimento | p. 180 | [ ] |
+| 7 | Descrever o Compose e seus casos de uso comuns | p. 200 | [ ] |
+| 7 | Configurar um ambiente de desenvolvedor reproduzível com o Compose | p. 211 | [ ] |
+| 8 | Implantar um aplicativo no OpenShift | p. 233 | [ ] |
+| 8 | Implantar um aplicativo de vários pods no OpenShift e torná-lo disponível externamente | p. 247 | [ ] |
 
 ## 2. Áreas prováveis do EX188 × capítulos (🔎 a confirmar)
 
@@ -43,8 +47,8 @@
 | Redes de contêineres | 2 | [2.3](../capitulos/02-nocoes-basicas-do-podman/2.3-redes-de-conteineres.md), [2.5](../capitulos/02-nocoes-basicas-do-podman/2.5-acesso-a-servicos-de-rede.md) |
 | Armazenamento persistente | 5 | [5.1](../capitulos/05-persistencia-de-dados/5.1-montagem-de-volumes.md), [5.3](../capitulos/05-persistencia-de-dados/5.3-trabalho-com-bancos-de-dados.md) |
 | Diagnóstico de contêineres | 6 | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md), [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
-| Aplicações de vários contêineres | 7 | ⏳ |
-| Implantar no OpenShift/Kubernetes | 8 | ⏳ |
+| Aplicações de vários contêineres | 7 | [7.1](../capitulos/07-aplicativos-com-compose/7.1-visao-geral-do-compose.md), [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) |
+| Implantar no OpenShift/Kubernetes | 8 | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md), [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
 
 ## 3. Complementares (➕)
 

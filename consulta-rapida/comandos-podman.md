@@ -136,5 +136,31 @@ Referência rápida dos capítulos 1 a 4. Cada linha aponta para a lição que e
 | Onde ficam os eventos | `podman info --format '{{.Host.EventLogger}}'` |
 | Depurador Node.js acessível | `-p 127.0.0.1:9229:9229 ... node --inspect=0.0.0.0:9229 app.js` |
 
+## Compose ([7.1](../capitulos/07-aplicativos-com-compose/7.1-visao-geral-do-compose.md) · [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Subir em segundo plano | `podman-compose up -d` · `podman compose up -d` (exige `podman-compose` instalado) |
+| Recriar após mudar o arquivo | `podman-compose down` + `up -d` · `up -d --force-recreate` |
+| Estado / logs / executar | `podman-compose ps` · `podman-compose logs -f` · `podman-compose exec SERVIÇO cmd` |
+| Parar e retomar | `podman-compose stop` · `podman-compose start` |
+| Remover | `podman-compose down` · `down -v` (também os volumes do arquivo) |
+| Contêineres de um projeto | `podman ps -a --filter label=io.podman.compose.project=PROJETO` |
+| YAML do Kubernetes no Podman | `podman generate kube C` · `podman play kube arq.yaml` |
+
+## OpenShift — `oc` ([8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) · [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md))
+
+| Tarefa | Comando |
+|--------|---------|
+| Entrar / contexto / projeto | `oc login -u USUÁRIO URL_DA_API` · `oc whoami --show-context` · `oc project P` |
+| Listar | `oc get pod\|deployment\|svc\|route` · `-l app=X` · `--show-labels` |
+| Pod imperativo | `oc run NOME --image=I --env V=x --port=N` |
+| Implantação | `oc create deployment NOME --image=I --port=N --replicas=R` |
+| Gerar YAML | acrescente `--dry-run=client -o yaml > arq.yaml` |
+| Criar / excluir de arquivo | `oc create -f arq.yaml` · `oc delete -f arq.yaml` |
+| Service / Route | `oc expose deployment NOME` · `oc expose service NOME` · `oc get route` |
+| Diagnóstico | `oc describe svc\|deployment X` · `oc logs POD` · `oc explain TIPO.campo` |
+| Reiniciar pods de uma implantação | `oc delete pod -l app=NOME` |
+
 ---
 [Índice geral](../README.md)

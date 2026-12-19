@@ -51,6 +51,14 @@ tokens nem saídas que contenham credenciais.
 | 6.4 | Exercício `troubleshooting-debugging` | | | |
 | 6.5 | Lab `troubleshooting-lab` (grade + avaliação contínua) | | | |
 | — | Desafio cap. 6 | | | |
+| 7.2 | Teste | | | |
+| 7.4 | Exercício `compose-environments` | | | |
+| 7.5 | Lab `compose-lab` (grade + avaliação contínua) | | | |
+| — | Desafio cap. 7 | | | |
+| 8.2 | Exercício `openshift-applications` | | | |
+| 8.4 | Exercício `openshift-multipod` | | | |
+| 8.5 | Lab `openshift-lab` (grade + avaliação contínua) | | | |
+| — | Desafio cap. 8 | | | |
 
 ## Entradas
 

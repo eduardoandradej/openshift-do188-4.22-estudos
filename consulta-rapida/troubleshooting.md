@@ -27,6 +27,13 @@
 | Contêiner em `Created` e logs vazios | Comando/entrypoint inválido; nunca executou | `podman inspect C --format '{{.State.Error}}'`; `podman events` | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
 | Logs vazios com o processo rodando | Saída em buffer (ex.: Python sem `-u`) | `python3 -u` ou `PYTHONUNBUFFERED=1` | [6.1](../capitulos/06-solucao-de-problemas/6.1-logs-e-solucao-de-problemas.md) |
 | Depurador não conecta | `--inspect` escuta em `127.0.0.1` | Log: `Debugger listening on ws://...` | [6.3](../capitulos/06-solucao-de-problemas/6.3-depuracao-remota.md) |
+| Serviço do Compose não resolve outro | Sem rede em comum | Compare `networks:` dos serviços; `getent hosts NOME` no contêiner | [7.1](../capitulos/07-aplicativos-com-compose/7.1-visao-geral-do-compose.md) |
+| Mudança no `compose.yaml` não aparece | Contêiner não foi recriado | `podman-compose down` + `up -d` | [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) |
+| `podman compose` sem provedor | `podman-compose` não instalado | `podman-compose --version` | [7.3](../capitulos/07-aplicativos-com-compose/7.3-ambientes-de-desenvolvedor-com-compose.md) |
+| `selector does not match template labels` | Rótulos do Deployment desalinhados | Compare `spec.selector.matchLabels` e `spec.template.metadata.labels` | [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
+| Service com `Endpoints: <none>` | `selector` não bate com os pods | `oc describe svc S`; `oc get pod --show-labels` | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
+| Service com Endpoints, mas conexão recusada | `targetPort` diferente da porta do contêiner | `oc describe svc S` (TargetPort) | [8.1](../capitulos/08-orquestracao-openshift-kubernetes/8.1-implantacao-de-aplicativos-no-openshift.md) |
+| Pod em `CrashLoopBackOff` | App falha ao iniciar (ex.: dependência ainda ausente) | `oc logs POD`; depois `oc delete pod -l app=X` | [8.3](../capitulos/08-orquestracao-openshift-kubernetes/8.3-aplicativos-com-varios-pods.md) |
 | `lab start` falha na API / `oc login` dá `error: EOF` | Cluster ainda iniciando | Aguardar até ~20 min e repetir | [Ambiente](../00-comecar-aqui/ambiente-oficial-red-hat.md) |
 
 ## Ordem de diagnóstico de conectividade
