@@ -6,7 +6,7 @@ Registre uma linha por sessão de estudo. Em "Resultado", anote o que conseguiu 
 | --- | --- | --- | --- | --- | --- |
 | 00 | Ambiente de laboratório | Disponível | | | |
 | 01 | Introdução aos contêineres | Disponível | | | |
-| 02 | Noções básicas do Podman | Aguardando PDF | | | |
+| 02 | Noções básicas do Podman | Disponível | | | |
 | 03 | Imagens de contêiner | Aguardando PDF | | | |
 | 04 | Imagens personalizadas | Aguardando PDF | | | |
 | 05 | Persistência de dados | Aguardando PDF | | | |
@@ -22,3 +22,10 @@ Marque somente o que foi executado de fato no laboratório oficial.
 - [ ] 1.2 Teste: Introdução aos contêineres
 - [ ] 1.4 Teste: Introdução ao Kubernetes e ao OpenShift
 - [ ] Desafio autoral do capítulo 1 (camada gravável e instâncias)
+- [ ] 2.2 Exercício orientado: Criação de contêineres com o Podman (`basics-creating`)
+- [ ] 2.4 Teste: Noções básicas de redes de contêineres
+- [ ] 2.6 Exercício orientado: Acesso aos serviços de rede conteinerizados (`basics-exposing`)
+- [ ] 2.8 Exercício orientado: Acesso aos contêineres (`basics-accessing`)
+- [ ] 2.10 Exercício orientado: Gerenciamento do ciclo de vida de contêineres (`basics-lifecycle`)
+- [ ] 2.11 Laboratório: Noções básicas do Podman (`basics-podman`, `lab grade` com PASS)
+- [ ] Desafio autoral do capítulo 2 (servidor e cliente por nome)
